@@ -1234,3 +1234,46 @@ body {
 main:has(.case) + footer h2:first-of-type::before {
   content: none;
 }
+.project-context {
+  display: block;
+  font-size: 14px;
+  color: var(--body);
+  margin: 6px 0 12px;
+}
+.refs a + a:before {
+  content: '·';
+  margin-right: 12px;
+  color: var(--body);
+}
+.closing {
+  border-top: 1px solid var(--rule);
+  margin-top: 40px;
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 14px;
+}
+footer .section {
+  padding-bottom: 24px;
+}
+#applyr summary {
+  width: fit-content;
+}
+.stage .fallback {
+  object-fit: contain;
+  max-height: 75%;
+  height: 100%;
+  width: 100%;
+}
+.stage [role='status']:has(img) {
+  background: #12242b;
+  grid-template-rows: minmax(0, 1fr) auto;
+  text-align: center;
+}
+.articles summary small {
+  float: none;
+  display: block;
+  margin-top: 8px;
+}

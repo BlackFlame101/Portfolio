@@ -248,19 +248,23 @@ function Actions({ id, inside = false }: { id: Project; inside?: boolean }) {
           {t(id === 'waste' ? 'demo' : 'live')}
         </a>
       )}
+      {!inside && (id === 'orbit' || id === 'delege') && (
+        <a
+          className="btn primary"
+          href={route(id) + (id === 'orbit' ? '/viewer' : '/demo')}
+        >
+          {t(id === 'orbit' ? 'explore3d' : 'seeDemo')}
+          <Icon name="arrow" />
+        </a>
+      )}
       {!inside && id !== 'applyr' && id !== 'air' && (
         <a
-          className={'btn ' + ('live' in p && id !== 'waste' ? '' : 'primary')}
-          href={route(id)}
+          className={
+            'btn ' + (id === 'food' || id === 'waste' ? 'primary' : '')
+          }
+          href={route(id) + (id === 'delege' ? '/architecture' : '')}
         >
-          {t(
-            id === 'orbit'
-              ? 'research'
-              : id === 'delege'
-                ? 'architecture'
-                : 'study',
-          )}
-          <Icon name="arrow" />
+          {t(id === 'delege' ? 'architecture' : 'study')}
         </a>
       )}
       {'github' in p && (
@@ -402,6 +406,7 @@ function Feature() {
           <div>
             <div className="label">{t(id + '.category')}</div>
             <h3>{projects[id].name}</h3>
+            <small className="project-context">{t(id + '.context')}</small>
             <b>{t(id + '.tag')}</b>
             <p>{t(id + '.summary')}</p>
             <ul className="outcome">
@@ -482,7 +487,7 @@ function Work() {
   )
 }
 function More() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   return (
     <section id="more" className="tint">
       <div className="wrap section">
@@ -496,10 +501,14 @@ function More() {
                 <div className="mini bars">
                   <span>EfficientNet-B0 · F1</span>
                   <div>
-                    TrashNet <meter min="0" max="1" value=".95" /> 0.95
+                    TrashNet{' '}
+                    <meter min="0" max="1" value=".95" aria-label="TrashNet" />{' '}
+                    {Number(0.95).toLocaleString(i18n.language)}
                   </div>
                   <div>
-                    RealWaste <meter min="0" max="1" value=".54" /> 0.54
+                    RealWaste{' '}
+                    <meter min="0" max="1" value=".54" aria-label="RealWaste" />{' '}
+                    {Number(0.54).toLocaleString(i18n.language)}
                   </div>
                 </div>
               ) : (
@@ -516,12 +525,13 @@ function More() {
               )}
               <div className="label">{t(id + '.category')}</div>
               <h3>{projects[id].name}</h3>
+              <small className="project-context">{t(id + '.context')}</small>
               <p>{t(id + '.summary')}</p>
               <p className="metric">{t(id + '.metric')}</p>
               <Tags items={projects[id].stack} />
               {id === 'applyr' ? (
                 <details>
-                  <summary>{t('audit')}</summary>
+                  <summary className="btn primary">{t('audit')}</summary>
                   <p>{t('applyr.result')}</p>
                 </details>
               ) : (
@@ -569,10 +579,25 @@ function About() {
           <details key={id}>
             <summary>
               {t('note' + (i + 1))}
-              <small>{projects[id].name}</small>
+              <small>
+                {projects[id].name} ·{' '}
+                {t('reading', {
+                  count: Math.ceil(
+                    [
+                      t(id + '.architecture'),
+                      t(id + '.result'),
+                      t(id + '.limit'),
+                    ]
+                      .join(' ')
+                      .split(/\s+/).length / 200,
+                  ),
+                })}
+              </small>
             </summary>
             <Flow value={t(id + '.architecture')} />
             <p>{t(id + '.result')}</p>
+            {id === 'orbit' && <p>{t('orbit.archive')}</p>}
+            {id === 'waste' && <p>{t('waste.adaptation')}</p>}
             <p>{t(id + '.limit')}</p>
             <a className="source" href={route(id) + '/results'}>
               {t('study')} →
@@ -669,19 +694,22 @@ function CaseStudy({ id }: { id: Study }) {
       </a>
       <div className="label">{t(id + '.category')}</div>
       <h1>{projects[id].name}</h1>
+      <small className="project-context">{t(id + '.context')}</small>
       <b>{t(id + '.tag')}</b>
       <p>{t(id + '.summary')}</p>
       <Tags items={projects[id].stack} />
       <Actions id={id} inside />
       <h2>{t('contribution')}</h2>
       <p>{t(id + '.contribution')}</p>
-      <h2>{t('architecture')}</h2>
+      <h2 id="architecture">{t('architecture')}</h2>
       <Flow value={t(id + '.architecture')} />
       {id === 'food' && <Flow value={t('food.stream')} />}
       <h2>{t('decision')}</h2>
       <p>{t(id + '.decision')}</p>
       <h2 id="results">{t('result')}</h2>
       <p>{t(id + '.result')}</p>
+      {id === 'orbit' && <p>{t('orbit.archive')}</p>}
+      {id === 'waste' && <p>{t('waste.adaptation')}</p>}
       {(id === 'waste' || id === 'food') && <Evidence id={id} />}
       {id === 'orbit' && (
         <figure>
@@ -693,7 +721,7 @@ function CaseStudy({ id }: { id: Study }) {
       <p>{t(id + '.limit')}</p>
       {(id === 'delege' || id === 'socra') && (
         <>
-          <h2>{t('example')}</h2>
+          <h2 id="demo">{t('example')}</h2>
           <Demo id={id} />
           {id === 'socra' && (
             <aside className="lesson">
@@ -802,6 +830,12 @@ function App() {
           <p>{t('seek')}</p>
           <p>{t('location')}</p>
           <Social full />
+          <div className="closing">
+            <span>
+              © {new Date().getFullYear()} {t('name')} {t('surname')}
+            </span>
+            <a href={id ? route(id) + '/main' : '#home'}>{t('backTop')} ↑</a>
+          </div>
         </div>
       </footer>
     </>

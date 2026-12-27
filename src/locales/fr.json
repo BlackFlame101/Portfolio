@@ -14,35 +14,35 @@
     "dark": "Mode sombre",
     "skip": "Aller au contenu"
   },
-  "availability": "Disponible pour un stage PFE dès février 2027",
-  "role": "Élève ingénieur en IA et science des données",
-  "intro": "Je développe des systèmes d’IA pour la recherche documentaire, la reconstruction 3D à partir de photos et l’automatisation.",
-  "context": "En dernière année à l’EMSI Rabat, j’ai travaillé dans trois entreprises.",
+  "availability": "Disponible pour un stage PFE de 4 à 6 mois dès février 2027",
+  "role": "Étudiant ingénieur en intelligence artificielle et Data Science",
+  "intro": "Je développe des systèmes d’IA appliquée pour la recherche documentaire augmentée par les LLM, la reconstruction 3D et l’automatisation intelligente.",
+  "context": "En dernière année à l’EMSI Rabat, je m’appuie sur une expérience en développement logiciel, en IA générative et en automatisation acquise au sein de trois entreprises.",
   "location": "Maroc · Ouvert aux opportunités internationales",
   "graduation": "Diplôme prévu en août 2027",
   "explore": "Découvrir mes projets",
   "cv": "Télécharger mon CV",
   "photo": "Portrait de Badr-Eddine Benouari",
   "mail": "M’écrire",
-  "projects": "Projets d’IA à la une",
-  "more": "Autres projets d’ingénierie",
+  "projects": "Projets IA sélectionnés",
+  "more": "Autres projets techniques",
   "all": "Voir tous les projets",
   "experience": "Expérience professionnelle",
   "skills": "Compétences techniques",
   "used": "En pratique",
-  "about": "Mon parcours",
+  "about": "À propos de moi",
   "bio": "J’ai commencé par le génie logiciel et le développement mobile. Après avoir travaillé sur des applications pour des clients, j’ai choisi de me spécialiser en IA et science des données à l’EMSI Rabat.",
   "bio2": "Je m’intéresse à la façon de vérifier les résultats d’un système. Pour un tuteur, je remonte de l’explication à la page citée. En reconstruction 3D, je compare le rendu à une vue que le modèle n’a jamais vue.",
   "education": "Formation",
   "languages": "Langues",
   "levels": "Arabe et amazigh · Langues maternelles;Anglais · Courant;Français · Intermédiaire avancé",
-  "contact": "Parlons de vos projets en IA",
-  "seek": "Je recherche un stage de fin d’études de 4 à 6 mois en IA appliquée, apprentissage automatique ou science des données à partir de février 2027.",
+  "contact": "Échangeons autour d’une opportunité en IA",
+  "seek": "Je recherche un stage de fin d’études de 4 à 6 mois en intelligence artificielle, Machine Learning ou Data Science à partir de février 2027.",
   "live": "Démo en ligne",
   "demo": "Démo Windows",
   "study": "Étude de cas",
   "back": "Retour aux projets",
-  "research": "Recherche et évaluation",
+  "research": "Méthodologie et résultats",
   "contribution": "Ma contribution",
   "architecture": "Architecture",
   "decision": "Choix techniques",
@@ -79,16 +79,16 @@
     "dut": "EST Salé · 2019–2021"
   },
   "skill": {
-    "gen": "IA générative et recherche;Import de documents, recherche sémantique, orchestration et évaluation des agents.",
-    "ml": "Apprentissage automatique et profond;Entraînement et évaluation sur plusieurs jeux de données, des réseaux maison aux modèles préentraînés.",
+    "gen": "IA générative et recherche d’information;Import de documents, recherche sémantique, orchestration et évaluation des agents.",
+    "ml": "Machine Learning et Deep Learning;Entraînement et évaluation sur plusieurs jeux de données, des architectures développées sur mesure aux modèles préentraînés.",
     "vision": "Vision par ordinateur et 3D;Classification d’images, reconnaissance de gestes et reconstruction multivue.",
     "data": "Ingénierie des données;Nettoyage, jointures et agrégation de données par lots et en continu.",
-    "deploy": "Ingénierie IA et déploiement;Mise en service des modèles, traitement asynchrone et orchestration.",
+    "deploy": "Déploiement et industrialisation de l’IA;Mise en service des modèles, traitement asynchrone et orchestration.",
     "software": "Génie logiciel;Interfaces web, services applicatifs et API REST."
   },
   "socra": {
     "category": "IA générative",
-    "tag": "Un tuteur fondé sur les supports de cours",
+    "tag": "Un tuteur IA qui s’appuie sur vos cours",
     "summary": "J’ai créé un moteur de recherche documentaire et des agents qui guident les étudiants, expliquent les notions avec des références et génèrent des examens blancs.",
     "focus": "105 tests hors ligne réussis dans 8 suites;Vérification du routage, des leçons et de la correction avec des appels aux modèles simulés.",
     "contribution": "J’ai conçu le traitement des documents, l’interface et les agents de dialogue, d’explication et d’examen. J’ai aussi développé le traitement des examens en arrière-plan et testé les leçons et les citations.",
@@ -106,13 +106,14 @@
     "prompts": "Pourquoi relancer une tâche en échec ?;Que signifie retries=2 ?;J’ai répondu « retries et delay ».",
     "replies": "Un disque réseau est temporairement indisponible. Attendre pourrait-il aider ? Et si une colonne manquait dans les données ?;Après un échec, Prefect peut effectuer deux nouvelles tentatives. Ici, dix secondes séparent les essais.;Tu as identifié retries. Le second paramètre est retry_delay_seconds. Il précise le délai avant le prochain essai.",
     "original": "Voir la capture de l’application",
-    "exercise": "Exercice type"
+    "exercise": "Exercice type",
+    "context": "Projet académique · Équipe de trois · J’ai développé l’application"
   },
   "orbit": {
     "category": "Vision par ordinateur",
-    "tag": "De la photo au modèle 3D",
+    "tag": "Reconstruction 3D à partir de photographies",
     "summary": "J’ai développé une visionneuse de maillages Hunyuan3D générés à partir d’images et une chaîne qui ajuste des gaussiennes 3D pour reproduire les vues observées.",
-    "focus": "Gaussian Splatting · 20 images de tasse réservées;IoU moyenne des silhouettes de 0,9606 avant compression et 0,9581 après.",
+    "focus": "IoU moyenne des silhouettes de 96,06 % à 95,81 %;Sur 20 images de tasse réservées, le modèle gaussien compressé perd 0,25 point d’IoU.",
     "contribution": "J’ai développé le parcours de capture, les outils de reconstruction et la visionneuse. J’ai comparé les modèles complets et compressés, puis évalué les rendus sur des images réservées.",
     "architecture": "Photos du smartphone;Masques de l’objet;Poses des caméras;Ajustement des gaussiennes;Modèle compact;Rendu et comparaison",
     "decision": "Hunyuan3D-2mv génère une géométrie observable sous tous les angles, y compris des surfaces déduites de vues partielles. Le Gaussian Splatting permet de comparer les rendus aux photos. Un rendu convaincant ne valide pas la forme. Les mesures du récipient et de la tasse concernent uniquement les gaussiennes.",
@@ -123,7 +124,7 @@
     "photo": "Photo source",
     "video": "Rotation du récipient reconstruit en cinq secondes",
     "compare": "Image 25 de la tasse et son rendu dans le laboratoire Orbit",
-    "fallback": "Modèle indisponible. Essayez un autre modèle ou un navigateur compatible WebGL.",
+    "fallback": "3D indisponible. Sélectionnez une photo de référence ci-dessous.",
     "open": "Modèles Hunyuan3D interactifs",
     "models": "Figurine A;Figurine B;Tasse",
     "drag": "Glissez ou utilisez ← → pour tourner · Sélectionnez une photo",
@@ -137,13 +138,15 @@
     "references": "Photos",
     "return": "Retour en 3D",
     "angles": "Tasse 0°;Tasse 90°;Tasse 180°;Tasse 225°;Tasse 315°",
-    "sides": "Face;Côté droit;Côté gauche;Dos;Dessus"
+    "sides": "Face;Côté droit;Côté gauche;Dos;Dessus",
+    "context": "Projet académique · Équipe de trois · J’ai développé la plateforme",
+    "archive": "L’archive de la tasse a diminué de 24,9 %, passant de 1 150 280 à 864 044 octets."
   },
   "delege": {
     "category": "IA conversationnelle",
     "tag": "Un assistant WhatsApp multilingue",
     "summary": "Délégé répond aux clients en darija, arabe, français et anglais à partir des documents de l’entreprise et des données produits Shopify.",
-    "focus": "4 langues · Prototype fonctionnel;J’ai relié WhatsApp à la recherche documentaire, à Shopify et au relais humain.",
+    "focus": "Quatre langues, une base de connaissances;J’ai relié WhatsApp à la recherche documentaire, à Shopify et au relais humain.",
     "contribution": "J’ai développé la passerelle WhatsApp, le service FastAPI et le tableau de bord Next.js de gestion des agents, des documents et des conversations. J’ai intégré les produits à la recherche et ajouté la reprise manuelle.",
     "architecture": "WhatsApp;Passerelle Baileys;FastAPI;Redis et Celery;pgvector et Shopify;Gemini ou conseiller",
     "decision": "Une file permet à la passerelle de recevoir des messages pendant que le traitement asynchrone recherche le contexte et génère la réponse. Le relais humain permet de traiter directement les exceptions.",
@@ -165,7 +168,8 @@
     "handoff": "Bghit nhder m3a chi wa7ed.;أريد التحدث مع أحد الموظفين.;Je souhaite parler à un conseiller.;Could I speak to a person?",
     "transfer": "Wakha, ghadi ndwez lik l’équipe.;سأحوّلك إلى فريق الدعم.;Je vous mets en relation avec l’équipe.;I’ll transfer you to the support team.",
     "trace": "Source et action simulées",
-    "traces": "Livraison · Rabat · Indiquer le délai de 2 à 3 jours ouvrés.;Catalogue fictif · Sac noir · Disponible à 180 DH.;Retours · Aucun délai précisé · Proposer un relais humain.;Demande explicite · Suspendre les réponses automatiques et passer la main."
+    "traces": "Livraison · Rabat · Indiquer le délai de 2 à 3 jours ouvrés.;Catalogue fictif · Sac noir · Disponible à 180 DH.;Retours · Aucun délai précisé · Proposer un relais humain.;Demande explicite · Suspendre les réponses automatiques et passer la main.",
+    "context": "Projet personnel · Prototype fonctionnel"
   },
   "waste": {
     "category": "Classification d’images",
@@ -178,7 +182,9 @@
     "limit": "La démo publique inclut les poids et les tableaux de synthèse. Le dépôt ne contient ni l’historique complet ni les données brutes. Les comparaisons sont consultables, mais tous les entraînements ne sont pas reproductibles.",
     "table": "F1 macro avant adaptation, arrondie à deux décimales",
     "model": "Modèle",
-    "metric": "EfficientNet-B0 · Avant adaptation, la F1 macro passe de 0,95 sur TrashNet à 0,54 sur RealWaste."
+    "metric": "La F1 macro d’EfficientNet-B0 passe de 0,95 sur TrashNet à 0,54 sur RealWaste. Le score initial surestimait la capacité du modèle à généraliser.",
+    "context": "Projet de Machine Learning",
+    "adaptation": "Dans une expérience distincte sur RealWaste, la F1 macro de MobileNetV3 Large passe de 0,56 à 0,77 après adaptation (condition 0,25)."
   },
   "food": {
     "category": "Ingénierie des données",
@@ -193,20 +199,23 @@
     "table": "Sortie Spark SQL · deux villes",
     "head": "Ville;Commandes;Recettes (MAD)",
     "metric": "318 doublons supprimés sur 15 672 lignes de commandes livrées.",
-    "flow": "Commandes;Kafka;Spark;Sessions"
+    "flow": "Commandes;Kafka;Spark;Sessions",
+    "context": "Projet académique · Big Data"
   },
   "applyr": {
     "category": "Recherche d’information",
     "summary": "J’ai développé un outil qui extrait les offres de stage, harmonise les critères, détecte les doublons et classe les résultats pour une vérification humaine.",
-    "result": "Un audit manuel de 58 fiches a relevé 10 résultats inadaptés parmi 30 offres affichées, trois pistes potentiellement manquées et deux doublons écartés. Des outils d’IA cités dans des offres créatives ont causé des faux positifs.",
-    "metric": "10 offres sur 30 jugées inadaptées lors de la vérification manuelle.",
-    "flow": "Offres;Normaliser;Dédoublonner;Vérifier"
+    "result": "L’audit a porté sur 58 fiches. Deux postes de création utilisant des outils d’IA ont été classés à tort parmi les meilleurs résultats. Trois pistes potentiellement pertinentes ont été écartées et deux doublons correctement filtrés. L’éligibilité des trois pistes reste à confirmer.",
+    "metric": "Sur 30 recommandations vérifiées, 10 étaient hors cible. La simple mention d’outils d’IA ne suffit pas à identifier un poste d’ingénieur.",
+    "flow": "Offres;Normaliser;Dédoublonner;Vérifier",
+    "context": "Projet personnel · Expérimentation"
   },
   "air": {
-    "category": "Vision dans le navigateur",
-    "summary": "AirWriter suit les gestes de la main et les transpose sur une toile en miroir. Les images restent sur l’appareil.",
+    "category": "Vision par ordinateur dans le navigateur",
+    "summary": "Dessinez dans les airs avec la main, changez de couleur et exportez le résultat.",
     "video": "Des gestes de la main tracent des lettres de plusieurs couleurs dans AirWriter.",
-    "metric": "Démo de suivi de la main de 18 secondes · Traitement local dans le navigateur."
+    "metric": "La détection des gestes et le dessin s’effectuent en temps réel dans le navigateur. Les images de la caméra restent sur l’appareil.",
+    "context": "Projet personnel · Démo interactive"
   },
   "audit": "Résultats de l’audit",
   "load": "Chargement…",
@@ -218,6 +227,10 @@
   "note3": "Ce que révèlent 105 tests hors ligne sur un tuteur",
   "seo": {
     "title": "Badr-Eddine Benouari · Ingénierie IA, apprentissage automatique et vision par ordinateur",
-    "description": "Élève ingénieur en IA et science des données à l’EMSI Rabat. Assistants multilingues, recherche documentaire et reconstruction 3D. Disponible dès février 2027."
-  }
+    "description": "Étudiant ingénieur en intelligence artificielle et Data Science à l’EMSI Rabat. Assistants multilingues, recherche documentaire et reconstruction 3D. Disponible dès février 2027."
+  },
+  "explore3d": "Explorer en 3D",
+  "seeDemo": "Voir la démo",
+  "backTop": "Retour en haut",
+  "reading": "{{count}} min de lecture"
 }

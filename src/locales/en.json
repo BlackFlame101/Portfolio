@@ -14,10 +14,10 @@
     "dark": "Dark mode",
     "skip": "Skip to content"
   },
-  "availability": "Open to PFE internships · February 2027 onwards",
+  "availability": "Available for a 4–6 month internship from February 2027",
   "role": "AI & Data Science Engineering Student",
-  "intro": "I build AI systems that retrieve information from documents, reconstruct 3D objects from photos and automate workflows.",
-  "context": "Final-year engineering student at EMSI Rabat with experience across three companies.",
+  "intro": "I build applied AI systems for document retrieval, 3D reconstruction and intelligent automation.",
+  "context": "I’m a final-year engineering student at EMSI Rabat with experience in software development, generative AI and automation across three companies.",
   "location": "Morocco · Open to international opportunities",
   "graduation": "Expected graduation in August 2027",
   "explore": "Explore my projects",
@@ -106,13 +106,14 @@
     "prompts": "Why retry a failed task?;What does retries=2 mean?;My answer was “retries and delay”.",
     "replies": "Imagine a network drive is temporarily unavailable. Would waiting help? Now imagine the input is missing a column. What changes?;Prefect can make two more attempts after a failure. Here it waits ten seconds between attempts.;You found retries. The second parameter is retry_delay_seconds. It controls how long Prefect waits before retrying.",
     "original": "Open original app screen",
-    "exercise": "Sample exercise"
+    "exercise": "Sample exercise",
+    "context": "Academic project · Team of three · I built the application"
   },
   "orbit": {
     "category": "Computer vision",
     "tag": "From smartphone photos to 3D objects",
     "summary": "I built a viewer for Hunyuan3D meshes generated from reference images and a separate pipeline that fits 3D Gaussians to reproduce observed views.",
-    "focus": "Gaussian Splatting · 20 held-out mug frames;Mean silhouette IoU was 0.9606 before compression and 0.9581 after.",
+    "focus": "96.06% → 95.81% mean silhouette IoU;On 20 held-out mug frames, the compressed Gaussian model lost 0.25 percentage points of silhouette overlap.",
     "contribution": "I built the capture workflow, reconstruction tools and interactive viewer. I compared full and compressed representations and evaluated the renderings against withheld frames.",
     "architecture": "Smartphone views;Foreground masks;Camera poses;Gaussian fitting;Compact model;Render and compare",
     "decision": "Hunyuan3D-2mv produces geometry I can inspect from any angle, including surfaces inferred from limited input. Gaussian Splatting lets me compare rendered views with photographs. A convincing rendering alone doesn’t verify the underlying shape. The vessel and mug measurements below concern only the Gaussian pipeline.",
@@ -123,7 +124,7 @@
     "photo": "Source photo",
     "video": "Five-second rotation of the reconstructed vessel",
     "compare": "Mug frame 25 beside its rendering in Orbit’s Research Lab",
-    "fallback": "Unable to display this model. Try another model or a WebGL browser.",
+    "fallback": "3D unavailable. Select a reference photo below.",
     "open": "Interactive Hunyuan3D models",
     "models": "Figurine A;Figurine B;Mug",
     "drag": "Drag or use ← → to rotate · Select a photo to compare",
@@ -137,13 +138,15 @@
     "references": "Photos",
     "return": "Back to 3D",
     "angles": "Mug 0°;Mug 90°;Mug 180°;Mug 225°;Mug 315°",
-    "sides": "Front;Right side;Left side;Back;Top"
+    "sides": "Front;Right side;Left side;Back;Top",
+    "context": "Academic project · Team of three · I built the platform",
+    "archive": "The mug archive shrank by 24.9%, from 1,150,280 to 864,044 bytes."
   },
   "delege": {
     "category": "Conversational AI",
     "tag": "A multilingual WhatsApp assistant",
     "summary": "Délégé answers customer questions in Darija, Arabic, French and English using a business’s documents and Shopify product data.",
-    "focus": "4 languages · Functional prototype;I connected WhatsApp to document retrieval, Shopify and human handoff.",
+    "focus": "Four languages, one knowledge base;I connected WhatsApp to document retrieval, Shopify and human handoff.",
     "contribution": "I built the WhatsApp bridge, the FastAPI service and the Next.js dashboard for managing agents, documents and conversations. I connected the retrieval pipeline to product data and added manual takeover.",
     "architecture": "WhatsApp;Baileys bridge;FastAPI;Redis and Celery;pgvector and Shopify;Gemini or human agent",
     "decision": "A queue lets the bridge receive messages while a worker retrieves business context and generates a reply. Keeping a human takeover option lets the business handle exceptions directly.",
@@ -165,7 +168,8 @@
     "handoff": "Bghit nhder m3a chi wa7ed.;أريد التحدث مع أحد الموظفين.;Je souhaite parler à un conseiller.;Could I speak to a person?",
     "transfer": "Wakha, ghadi ndwez lik l’équipe.;سأحوّلك إلى فريق الدعم.;Je vous mets en relation avec l’équipe.;I’ll transfer you to the support team.",
     "trace": "Example source and action",
-    "traces": "Delivery policy · Rabat · Quote the 2–3 business day window.;Sample catalog · Black bag · In stock at 180 MAD.;Return policy · No deadline listed · Ask before escalating.;Direct request · Pause automated replies and hand over to support."
+    "traces": "Delivery policy · Rabat · Quote the 2–3 business day window.;Sample catalog · Black bag · In stock at 180 MAD.;Return policy · No deadline listed · Ask before escalating.;Direct request · Pause automated replies and hand over to support.",
+    "context": "Personal project · Functional prototype"
   },
   "waste": {
     "category": "Image classification",
@@ -178,7 +182,9 @@
     "limit": "The public demo includes weights and summary tables. The full training history and raw datasets are unavailable in the repository, so the table supports comparisons but cannot reproduce every training run.",
     "table": "Macro F1 before adaptation, rounded to two decimals",
     "model": "Model",
-    "metric": "EfficientNet-B0 · Macro F1 fell from 0.95 on TrashNet to 0.54 on RealWaste before adaptation."
+    "metric": "EfficientNet-B0’s macro F1 fell from 0.95 to 0.54 on RealWaste. The TrashNet score overstated how well the model would generalize.",
+    "context": "Machine learning project",
+    "adaptation": "In a separate RealWaste experiment, MobileNetV3 Large improved from 0.56 to 0.77 macro F1 after adaptation (condition 0.25)."
   },
   "food": {
     "category": "Data engineering",
@@ -193,20 +199,23 @@
     "table": "Spark SQL output · two cities",
     "head": "City;Orders;Revenue (MAD)",
     "metric": "318 duplicate rows removed from 15,672 delivered orders.",
-    "flow": "Orders;Kafka;Spark;Sessions"
+    "flow": "Orders;Kafka;Spark;Sessions",
+    "context": "Academic project · Big Data"
   },
   "applyr": {
     "category": "Information retrieval",
     "summary": "I built a pipeline to extract internship listings, normalize requirements, detect duplicates and rank matches for human review.",
-    "result": "A manual audit of 58 records found 10 unsuitable results among 30 surfaced listings, three possible misses and two suppressed duplicates. AI design tools in creative jobs caused false positives.",
-    "metric": "10 of 30 surfaced listings were unsuitable in a manual review.",
-    "flow": "Listings;Normalize;Deduplicate;Review"
+    "result": "The audit covered 58 records. Two creative production roles ranked as strong matches because they used AI tools. Review also found three possible misses and two correctly suppressed duplicates. Eligibility for the missed leads remained uncertain.",
+    "metric": "A manual review flagged 10 of 30 recommendations. Mentions of AI tools alone were a poor signal for engineering roles.",
+    "flow": "Listings;Normalize;Deduplicate;Review",
+    "context": "Personal project · Experiment"
   },
   "air": {
     "category": "Browser vision",
-    "summary": "AirWriter tracks hand gestures and maps them to a mirrored drawing canvas. Camera frames stay on the device.",
+    "summary": "Draw in the air with your hand, switch colors and export the result.",
     "video": "Hand gestures draw letters in different colors in AirWriter.",
-    "metric": "18-second hand-tracking demo · Processed locally in the browser."
+    "metric": "Gesture detection and drawing run in real time in the browser. Camera frames stay on the device.",
+    "context": "Personal project · Interactive demo"
   },
   "audit": "Review findings",
   "load": "Loading…",
@@ -219,5 +228,9 @@
   "seo": {
     "title": "Badr-Eddine Benouari · AI Engineering, Machine Learning & Computer Vision",
     "description": "AI and Data Science engineering student at EMSI Rabat building multilingual assistants, retrieval systems and 3D reconstruction tools. Available from February 2027."
-  }
+  },
+  "explore3d": "Explore in 3D",
+  "seeDemo": "View demo",
+  "backTop": "Back to top",
+  "reading": "{{count}} min read"
 }

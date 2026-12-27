@@ -79,6 +79,7 @@ export default function Viewer() {
         index === 2 ? distance * 0.12 : distance * 0.68,
       )
       const controls = new OrbitControls(camera, el)
+      el.style.touchAction = 'pan-y'
       controls.enablePan = false
       controls.enableZoom = false
       controls.minDistance = distance * 0.45
@@ -282,7 +283,18 @@ export default function Viewer() {
             }
           }}
         />
-        {status && <div role="status">{t(status)}</div>}
+        {status && (
+          <div role="status">
+            {status === 'orbit.fallback' && (
+              <img
+                className="fallback"
+                src={assetUrl('media/' + shots[0] + '.webp')}
+                alt={views[0]}
+              />
+            )}
+            {t(status)}
+          </div>
+        )}
       </div>
       <div className="shots">
         <small>{t('orbit.references')}</small>
@@ -299,56 +311,58 @@ export default function Viewer() {
           </button>
         ))}
       </div>
-      <div className="model-controls">
-        <div className="switch">
-          {t('orbit.modes')
-            .split(';')
-            .map((name, i) =>
-              index === 2 && i === 1 ? null : (
-                <button
-                  key={name}
-                  aria-pressed={photo === null && mode === i}
-                  onClick={() => {
-                    setPhoto(null)
-                    show(i)
-                  }}
-                >
-                  {name}
-                </button>
-              ),
-            )}
+      {status !== 'orbit.fallback' && (
+        <div className="model-controls">
+          <div className="switch">
+            {t('orbit.modes')
+              .split(';')
+              .map((name, i) =>
+                index === 2 && i === 1 ? null : (
+                  <button
+                    key={name}
+                    aria-pressed={photo === null && mode === i}
+                    onClick={() => {
+                      setPhoto(null)
+                      show(i)
+                    }}
+                  >
+                    {name}
+                  </button>
+                ),
+              )}
+          </div>
+          <div>
+            <button
+              aria-label={t(playing ? 'orbit.pause' : 'orbit.play')}
+              onClick={() => {
+                setPhoto(null)
+                play(!playing)
+              }}
+            >
+              {playing ? 'Ⅱ' : '▶'}
+            </button>
+            <button
+              aria-label={t('orbit.farther')}
+              onClick={() => command.current('farther')}
+            >
+              −
+            </button>
+            <button
+              aria-label={t('orbit.closer')}
+              onClick={() => command.current('closer')}
+            >
+              +
+            </button>
+            <button
+              aria-label={t('orbit.reset')}
+              onClick={() => command.current('reset')}
+            >
+              ↺
+            </button>
+          </div>
         </div>
-        <div>
-          <button
-            aria-label={t(playing ? 'orbit.pause' : 'orbit.play')}
-            onClick={() => {
-              setPhoto(null)
-              play(!playing)
-            }}
-          >
-            {playing ? 'Ⅱ' : '▶'}
-          </button>
-          <button
-            aria-label={t('orbit.farther')}
-            onClick={() => command.current('farther')}
-          >
-            −
-          </button>
-          <button
-            aria-label={t('orbit.closer')}
-            onClick={() => command.current('closer')}
-          >
-            +
-          </button>
-          <button
-            aria-label={t('orbit.reset')}
-            onClick={() => command.current('reset')}
-          >
-            ↺
-          </button>
-        </div>
-      </div>
-      <small>{t('orbit.drag')}</small>
+      )}
+      {!status && <small>{t('orbit.drag')}</small>}
     </div>
   )
 }
