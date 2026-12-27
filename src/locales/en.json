@@ -4,7 +4,7 @@
   "surname": "Benouari",
   "nav": {
     "home": "Home",
-    "projects": "Projects",
+    "projects": "Work",
     "experience": "Experience",
     "skills": "Skills",
     "about": "About",
@@ -12,11 +12,12 @@
     "menu": "Menu",
     "lang": "Switch to French",
     "dark": "Dark mode",
-    "skip": "Skip to content"
+    "skip": "Skip to content",
+    "notes": "Notes"
   },
-  "availability": "Available for a 4–6 month internship from February 2027",
-  "role": "AI & Data Science Engineering Student",
-  "intro": "I build applied AI systems for document retrieval, 3D reconstruction and intelligent automation.",
+  "availability": "I’m finishing my degree at EMSI Rabat and looking for a 4–6 month internship starting in February 2027 or later.",
+  "role": "I’m an AI engineering student from Morocco with a background in software development.",
+  "intro": "I like building things I can use. That’s how I ended up with a tutor for my university courses, a WhatsApp assistant that understands Darija and a way to turn photos into 3D models.",
   "context": "I’m a final-year engineering student at EMSI Rabat with experience in software development, generative AI and automation across three companies.",
   "location": "Morocco · Open to international opportunities",
   "graduation": "Expected graduation in August 2027",
@@ -24,23 +25,23 @@
   "cv": "Download CV",
   "photo": "Portrait of Badr-Eddine Benouari",
   "mail": "Email me",
-  "projects": "Selected AI projects",
-  "more": "More engineering projects",
+  "projects": "Things I’ve built",
+  "more": "Other projects",
   "all": "View all projects",
-  "experience": "Professional experience",
-  "skills": "Technical expertise",
+  "experience": "Where I’ve worked",
+  "skills": "Tools I use",
   "used": "Used in",
-  "about": "About me",
+  "about": "A little about me",
   "bio": "I started in software engineering and mobile development. Building client applications led me to study AI and data science at EMSI Rabat.",
   "bio2": "I’m especially interested in how a system decides what evidence to trust. In a tutor, that means tracing an explanation back to a page. In 3D reconstruction, it means testing a view the model hasn’t seen.",
   "education": "Education",
   "languages": "Languages",
   "levels": "Arabic and Amazigh · Native;English · Fluent;French · Upper intermediate",
-  "contact": "Let’s talk about AI engineering opportunities",
+  "contact": "Get in touch",
   "seek": "I’m looking for a 4–6 month final-year internship in applied AI, machine learning or data science starting in February 2027 or later.",
-  "live": "Live demo",
+  "live": "Try it",
   "demo": "Windows demo",
-  "study": "Case study",
+  "study": "How I built it",
   "back": "Back to projects",
   "research": "Research & evaluation",
   "contribution": "My contribution",
@@ -50,7 +51,7 @@
   "limit": "Limitations",
   "example": "Demonstration",
   "evidence": "Experiment tables",
-  "notes": "Engineering notes",
+  "notes": "Things I’ve learned",
   "jobs": {
     "mobiconnect": {
       "date": "Jul – Aug 2026 · Casablanca",
@@ -88,7 +89,7 @@
   },
   "socra": {
     "category": "Generative AI",
-    "tag": "A tutor grounded in course documents",
+    "tag": "A study companion for university courses",
     "summary": "I built a document retrieval pipeline and tutoring agents that guide students through questions, explain concepts with page references and generate practice exams.",
     "focus": "105 offline tests passed across 8 suites;Checks routing, lesson structure and grading logic with simulated model calls.",
     "contribution": "I built the document pipeline, the tutoring interface and the agents that handle dialogue, explanations and exams. I also implemented background exam processing and tested the lesson and citation logic.",
@@ -107,11 +108,16 @@
     "replies": "Imagine a network drive is temporarily unavailable. Would waiting help? Now imagine the input is missing a column. What changes?;Prefect can make two more attempts after a failure. Here it waits ten seconds between attempts.;You found retries. The second parameter is retry_delay_seconds. It controls how long Prefect waits before retrying.",
     "original": "Open original app screen",
     "exercise": "Sample exercise",
-    "context": "Academic project · Team of three · I built the application"
+    "context": "Academic project · Team of three · I built the application",
+    "story": "When I’m revising, I want to know where an explanation came from. Could a tutor ask me a question and point me back to the right page of my notes?",
+    "after": "I built Socra for a three-person project at EMSI. I wrote the retrieval and tutoring code so students can move between a question, an explanation and the source page.",
+    "action": "How Socra works",
+    "try": "Try Socra",
+    "insight": "I can test whether Socra flags a missing citation without asking a live model anything. Checking that a cited page really supports the explanation takes a different test. I start by opening the page and looking for the exact claim, as in the Prefect example."
   },
   "orbit": {
     "category": "Computer vision",
-    "tag": "From smartphone photos to 3D objects",
+    "tag": "From a handful of photos to a 3D object",
     "summary": "I built a viewer for Hunyuan3D meshes generated from reference images and a separate pipeline that fits 3D Gaussians to reproduce observed views.",
     "focus": "96.06% → 95.81% mean silhouette IoU;On 20 held-out mug frames, the compressed Gaussian model lost 0.25 percentage points of silhouette overlap.",
     "contribution": "I built the capture workflow, reconstruction tools and interactive viewer. I compared full and compressed representations and evaluated the renderings against withheld frames.",
@@ -140,11 +146,15 @@
     "angles": "Mug 0°;Mug 90°;Mug 180°;Mug 225°;Mug 315°",
     "sides": "Front;Right side;Left side;Back;Top",
     "context": "Academic project · Team of three · I built the platform",
-    "archive": "The mug archive shrank by 24.9%, from 1,150,280 to 864,044 bytes."
+    "archive": "The mug archive shrank by 24.9%, from 1,150,280 to 864,044 bytes.",
+    "story": "How much of this little figurine can you reconstruct from a few phone photos? Drag it around, then compare the shape with the original photos below it.",
+    "after": "I used Hunyuan3D to generate the shapes you see here. In a separate experiment with Gaussian Splatting, I found that even a close match between two silhouettes tells me very little about the depth of a mug.",
+    "action": "Explore the experiment",
+    "insight": "I can line up a rendered mug with its photo and get the outline almost exactly right. But fill the inside of the mug and that outline might stay the same. That’s why I used overlap to compare two versions of my renderer and stopped short of calling it 3D accuracy."
   },
   "delege": {
     "category": "Conversational AI",
-    "tag": "A multilingual WhatsApp assistant",
+    "tag": "A WhatsApp assistant that speaks Darija",
     "summary": "Délégé answers customer questions in Darija, Arabic, French and English using a business’s documents and Shopify product data.",
     "focus": "Four languages, one knowledge base;I connected WhatsApp to document retrieval, Shopify and human handoff.",
     "contribution": "I built the WhatsApp bridge, the FastAPI service and the Next.js dashboard for managing agents, documents and conversations. I connected the retrieval pipeline to product data and added manual takeover.",
@@ -169,7 +179,10 @@
     "transfer": "Wakha, ghadi ndwez lik l’équipe.;سأحوّلك إلى فريق الدعم.;Je vous mets en relation avec l’équipe.;I’ll transfer you to the support team.",
     "trace": "Example source and action",
     "traces": "Delivery policy · Rabat · Quote the 2–3 business day window.;Sample catalog · Black bag · In stock at 180 MAD.;Return policy · No deadline listed · Ask before escalating.;Direct request · Pause automated replies and hand over to support.",
-    "context": "Personal project · Functional prototype"
+    "context": "Personal project · Functional prototype",
+    "story": "A customer might ask about delivery in Darija, then switch to French. I wanted the answer to stay faithful to the shop’s own policy in either language.",
+    "after": "Try the returns question. The example policy leaves out the deadline, so Délégé offers to bring in a person.",
+    "action": "Read about Délégé"
   },
   "waste": {
     "category": "Image classification",
@@ -184,10 +197,11 @@
     "model": "Model",
     "metric": "EfficientNet-B0’s macro F1 fell from 0.95 to 0.54 on RealWaste. The TrashNet score overstated how well the model would generalize.",
     "context": "Machine learning project",
-    "adaptation": "In a separate RealWaste experiment, MobileNetV3 Large improved from 0.56 to 0.77 macro F1 after adaptation (condition 0.25)."
+    "adaptation": "In a separate RealWaste experiment, MobileNetV3 Large improved from 0.56 to 0.77 macro F1 after adaptation (condition 0.25).",
+    "insight": "I got a much better sense of what my classifier had learned when I changed the dataset. The five material labels stayed the same, but the score didn’t. I now look at the gap between datasets alongside the score on each one."
   },
   "food": {
-    "category": "Data engineering",
+    "category": "Distributed data processing",
     "tag": "Batch and streaming order analytics",
     "summary": "I used Spark and Kafka to reconcile duplicate orders, calculate revenue by city and track customer sessions as events arrived.",
     "contribution": "I implemented distributed order analysis with RDDs and Spark SQL, modeled customer–restaurant links and monitored Kafka offsets during streaming runs.",
@@ -203,15 +217,15 @@
     "context": "Academic project · Big Data"
   },
   "applyr": {
-    "category": "Information retrieval",
-    "summary": "I built a pipeline to extract internship listings, normalize requirements, detect duplicates and rank matches for human review.",
+    "category": "Internship discovery",
+    "summary": "While looking for internships, I kept running into the same listings on different sites. I built Applyr to collect them, spot duplicates and rank the rest against my profile.",
     "result": "The audit covered 58 records. Two creative production roles ranked as strong matches because they used AI tools. Review also found three possible misses and two correctly suppressed duplicates. Eligibility for the missed leads remained uncertain.",
     "metric": "A manual review flagged 10 of 30 recommendations. Mentions of AI tools alone were a poor signal for engineering roles.",
     "flow": "Listings;Normalize;Deduplicate;Review",
     "context": "Personal project · Experiment"
   },
   "air": {
-    "category": "Browser vision",
+    "category": "Gesture recognition",
     "summary": "Draw in the air with your hand, switch colors and export the result.",
     "video": "Hand gestures draw letters in different colors in AirWriter.",
     "metric": "Gesture detection and drawing run in real time in the browser. Camera frames stay on the device.",
@@ -220,11 +234,11 @@
   "audit": "Review findings",
   "load": "Loading…",
   "note1": "What a silhouette can’t measure",
-  "note2": "Why a classifier can lose accuracy on new data",
+  "note2": "Why my classifier struggled with new data",
   "tour": "Watch a 12-second screenshot tour",
   "copy": "Copy email",
   "copied": "Email copied",
-  "note3": "What 105 offline tests tell us about a tutor",
+  "note3": "What 105 automated tests actually tell me",
   "seo": {
     "title": "Badr-Eddine Benouari · AI Engineering, Machine Learning & Computer Vision",
     "description": "AI and Data Science engineering student at EMSI Rabat building multilingual assistants, retrieval systems and 3D reconstruction tools. Available from February 2027."
@@ -232,5 +246,6 @@
   "explore3d": "Explore in 3D",
   "seeDemo": "View demo",
   "backTop": "Back to top",
-  "reading": "{{count}} min read"
+  "reading": "{{count}} min read",
+  "cvShort": "CV"
 }

@@ -2,6 +2,8 @@
 
 ## Current applied AI portfolio
 
+The latest local design uses a warm paper background, a green accent, self-hosted Newsreader headings and Geist body text. Keep the circular portrait, the bilingual project stories and demos, expandable work history and technical notes. The CV download lives in the header. Detailed experiments and technology lists belong in the project write-ups.
+
 This revision supersedes conflicting visual, content and contact decisions in the original plan below. Keep the bilingual portfolio on GitHub Pages with light and dark themes, Geist, JetBrains Mono, a sticky navigation bar and localized CVs. Use a lazy-loaded Three.js viewer for Orbit, with a video fallback. Keep email and profile links in place of the guestbook and inbox.
 
 Lead with February 2027 availability and expected graduation in August 2027. Show Socra, Orbit and Délégé before experience and skills. Follow with WasteSorter, FastFood, Applyr and AirWriter, then education, languages, background and contact. Use hash routes for the five technical case studies. The author confirmed building Socra, Orbit and Délégé. Keep illustrative replies labeled and separate measured results from examples. Use TalentMind as the employer name.

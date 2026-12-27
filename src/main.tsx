@@ -2,11 +2,12 @@ import React, { lazy, Suspense, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { useTranslation } from 'react-i18next'
 import './i18n'
+import '@fontsource-variable/newsreader'
 import '@fontsource-variable/geist'
 import '@fontsource-variable/jetbrains-mono'
 import './index.css'
 import { assetUrl } from './lib/assetUrl'
-import { expertise, tools } from './content/expertise'
+import { tools } from './content/expertise'
 import { education, experience } from './content/experience'
 import {
   projects,
@@ -79,8 +80,7 @@ function CV() {
       download
       href={assetUrl('cv/cv-' + i18n.language + '.pdf')}
     >
-      <Icon name="down" />
-      {t('cv')}
+      {t('cvShort')} <Icon name="down" />
     </a>
   )
 }
@@ -96,7 +96,7 @@ function Header() {
     localStorage.setItem('theme', theme)
     document
       .querySelector('meta[name=theme-color]')
-      ?.setAttribute('content', dark ? '#101827' : '#f8fafc')
+      ?.setAttribute('content', dark ? '#191c1a' : '#faf9f6')
   }, [dark])
   function switchLang() {
     const lang = i18n.language === 'en' ? 'fr' : 'en'
@@ -123,7 +123,7 @@ function Header() {
           aria-label={t('nav.home')}
           onClick={() => setOpen(false)}
         >
-          B<span>E</span>B
+          {t('name')} {t('surname')}
         </a>
         <button
           className="menu"
@@ -136,7 +136,7 @@ function Header() {
           <Icon name="menu" />
         </button>
         <nav id="links" className={open ? 'open' : ''}>
-          {['projects', 'experience', 'skills', 'about', 'contact'].map((k) => (
+          {['projects', 'about', 'notes', 'contact'].map((k) => (
             <a href={'#' + k} key={k} onClick={() => setOpen(false)}>
               {t('nav.' + k)}
             </a>
@@ -197,7 +197,6 @@ function Social({ full = false }: { full?: boolean }) {
       {full && (
         <>
           <CopyEmail />
-          <CV />
         </>
       )}
     </div>
@@ -206,34 +205,21 @@ function Social({ full = false }: { full?: boolean }) {
 function Hero() {
   const { t } = useTranslation()
   return (
-    <section id="home" className="hero">
-      <div className="wrap">
-        <div>
-          <div className="status">{t('availability')}</div>
-          <h1>
-            {t('name')} <span>{t('surname')}</span>
-          </h1>
-          <p className="role">{t('role')}</p>
-          <p className="intro">{t('intro')}</p>
-          <p>{t('context')}</p>
-          <div className="facts">
-            <span>{t('location')}</span>
-          </div>
-          <div className="actions">
-            <a href="#projects" className="btn primary">
-              {t('explore')}
-              <Icon name="arrow" />
-            </a>
-            <CV />
-          </div>
-          <Social />
-        </div>
-        <img
-          className="portrait"
-          src={assetUrl('images/portrait.jpeg')}
-          alt={t('photo')}
-        />
+    <section id="home" className="hero wrap">
+      <div>
+        <h1>
+          {t('name')} {t('surname')}
+        </h1>
+        <p className="lead">{t('role')}</p>
+        <p>{t('intro')}</p>
+        <p>{t('availability')}</p>
+        <Social />
       </div>
+      <img
+        className="portrait"
+        src={assetUrl('images/portrait.jpeg')}
+        alt={t('photo')}
+      />
     </section>
   )
 }
@@ -243,40 +229,18 @@ function Actions({ id, inside = false }: { id: Project; inside?: boolean }) {
   return (
     <div className="actions">
       {'live' in p && (inside || id !== 'waste') && (
-        <a className="btn primary" href={p.live}>
-          <Icon name="external" />
-          {t(id === 'waste' ? 'demo' : 'live')}
+        <a href={p.live}>
+          {t(id === 'socra' ? 'socra.try' : id === 'waste' ? 'demo' : 'live')} ↗
         </a>
       )}
-      {!inside && (id === 'orbit' || id === 'delege') && (
-        <a
-          className="btn primary"
-          href={route(id) + (id === 'orbit' ? '/viewer' : '/demo')}
-        >
-          {t(id === 'orbit' ? 'explore3d' : 'seeDemo')}
-          <Icon name="arrow" />
+      {!inside && id !== 'air' && id !== 'applyr' && (
+        <a href={route(id)}>
+          {t(id === 'waste' || id === 'food' ? 'study' : id + '.action')} →
         </a>
       )}
-      {!inside && id !== 'applyr' && id !== 'air' && (
-        <a
-          className={
-            'btn ' + (id === 'food' || id === 'waste' ? 'primary' : '')
-          }
-          href={route(id) + (id === 'delege' ? '/architecture' : '')}
-        >
-          {t(id === 'delege' ? 'architecture' : 'study')}
-        </a>
-      )}
-      {'github' in p && (
-        <a className="source" href={p.github}>
-          <Icon name="GitHub" />
-          GitHub
-        </a>
-      )}
+      {inside && 'github' in p && <a href={p.github}>GitHub ↗</a>}
       {inside && id === 'waste' && (
-        <a className="source" href={wasteEvidence}>
-          {t('evidence')}
-        </a>
+        <a href={wasteEvidence}>{t('evidence')} ↗</a>
       )}
     </div>
   )
@@ -401,146 +365,84 @@ function Feature() {
     <section id="projects" className="wrap section">
       <h2>{t('projects')}</h2>
       {featured.map((id) => (
-        <article key={id} id={id} className="feature">
-          {id === 'orbit' ? <OrbitPreview /> : <Demo id={id} />}
-          <div>
-            <div className="label">{t(id + '.category')}</div>
+        <article className="feature" id={id} key={id}>
+          <div className="story">
             <h3>{projects[id].name}</h3>
-            <small className="project-context">{t(id + '.context')}</small>
-            <b>{t(id + '.tag')}</b>
-            <p>{t(id + '.summary')}</p>
-            <ul className="outcome">
-              {t(id + '.focus')
-                .split(';')
-                .map((line) => (
-                  <li key={line}>{line}</li>
-                ))}
-            </ul>
-            <Tags items={projects[id].stack} />
+            <p className="subtitle">{t(id + '.tag')}</p>
+            <p>{t(id + '.story')}</p>
+          </div>
+          {id === 'orbit' ? <OrbitPreview /> : <Demo id={id} />}
+          <div className="reflection">
+            <p>{t(id + '.after')}</p>
             <Actions id={id} />
           </div>
         </article>
       ))}
-      <a className="source" href="#more">
-        {t('all')} ↓
-      </a>
+    </section>
+  )
+}
+function More() {
+  const { t } = useTranslation()
+  return (
+    <section id="more" className="wrap section">
+      <h2>{t('more')}</h2>
+      {additional.map((id) => {
+        const title = (
+          <>
+            <b>{projects[id].name}</b>
+            <span>{t(id + '.category')}</span>
+          </>
+        )
+        return id === 'waste' || id === 'food' ? (
+          <a key={id} id={id} href={route(id)} className="row">
+            {title}
+            <span aria-hidden="true">→</span>
+          </a>
+        ) : (
+          <details id={id} key={id}>
+            <summary className="row">{title}</summary>
+            <p>{t(id + '.summary')}</p>
+            {id === 'air' ? (
+              <>
+                <Clip air />
+                <Actions id="air" />
+                <a href={projects.air.github}>GitHub ↗</a>
+              </>
+            ) : (
+              <>
+                <Flow value={t('applyr.flow')} />
+                <p>{t('applyr.result')}</p>
+              </>
+            )}
+          </details>
+        )
+      })}
     </section>
   )
 }
 function Work() {
   const { t } = useTranslation()
   return (
-    <>
-      <section className="tint" id="experience">
-        <div className="wrap section">
-          <h2>{t('experience')}</h2>
-          {experience.map(({ id, company, stack }) => (
-            <article className="job" key={id} id={id}>
-              <div>
-                <h3>{company}</h3>
-                <small>{t('jobs.' + id + '.date')}</small>
-              </div>
-              <div>
-                <b>{t('jobs.' + id + '.role')}</b>
-                <ul>
-                  {t('jobs.' + id + '.body')
-                    .split(';')
-                    .map((s) => (
-                      <li key={s}>{s}</li>
-                    ))}
-                </ul>
-                <Tags items={stack} />
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-      <section className="wrap section" id="skills">
-        <h2>{t('skills')}</h2>
-        <div className="skills">
-          {expertise.map(({ key, icon, refs }) => {
-            const [title, body] = t('skill.' + key).split(';')
-            return (
-              <article key={key}>
-                <h3>
-                  <Icon name={icon} />
-                  {title}
-                </h3>
-                <p>{body}</p>
-                <Tags items={tools[key]} />
-                <div className="refs">
-                  {t('used')} →{' '}
-                  {refs.map((ref) => (
-                    <a key={ref} href={'#' + ref}>
-                      {ref === 'mobiconnect'
-                        ? 'Mobiconnect'
-                        : projects[ref].name}
-                    </a>
-                  ))}
-                </div>
-              </article>
-            )
-          })}
-        </div>
-      </section>
-    </>
-  )
-}
-function More() {
-  const { t, i18n } = useTranslation()
-  return (
-    <section id="more" className="tint">
-      <div className="wrap section">
-        <h2>{t('more')}</h2>
-        <div className="grid">
-          {additional.map((id) => (
-            <article id={id} key={id}>
-              {id === 'air' ? (
-                <Clip air />
-              ) : id === 'waste' ? (
-                <div className="mini bars">
-                  <span>EfficientNet-B0 · F1</span>
-                  <div>
-                    TrashNet{' '}
-                    <meter min="0" max="1" value=".95" aria-label="TrashNet" />{' '}
-                    {Number(0.95).toLocaleString(i18n.language)}
-                  </div>
-                  <div>
-                    RealWaste{' '}
-                    <meter min="0" max="1" value=".54" aria-label="RealWaste" />{' '}
-                    {Number(0.54).toLocaleString(i18n.language)}
-                  </div>
-                </div>
-              ) : (
-                <div className="mini">
-                  {t(id + '.flow')
-                    .split(';')
-                    .map((stage, i) => (
-                      <React.Fragment key={stage}>
-                        {i > 0 && ' → '}
-                        <span>{stage}</span>
-                      </React.Fragment>
-                    ))}
-                </div>
-              )}
-              <div className="label">{t(id + '.category')}</div>
-              <h3>{projects[id].name}</h3>
-              <small className="project-context">{t(id + '.context')}</small>
-              <p>{t(id + '.summary')}</p>
-              <p className="metric">{t(id + '.metric')}</p>
-              <Tags items={projects[id].stack} />
-              {id === 'applyr' ? (
-                <details>
-                  <summary className="btn primary">{t('audit')}</summary>
-                  <p>{t('applyr.result')}</p>
-                </details>
-              ) : (
-                <Actions id={id} />
-              )}
-            </article>
-          ))}
-        </div>
-      </div>
+    <section id="experience" className="wrap section">
+      <h2>{t('experience')}</h2>
+      {experience.map(({ id, company }) => (
+        <details id={id} key={id}>
+          <summary className="row">
+            <b>{company}</b>
+            <span>
+              {t('jobs.' + id + '.role')}
+              <small>{t('jobs.' + id + '.date')}</small>
+            </span>
+          </summary>
+          <ul>
+            {t('jobs.' + id + '.body')
+              .split(';')
+              .map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+          </ul>
+        </details>
+      ))}
     </section>
   )
 }
@@ -548,67 +450,65 @@ function About() {
   const { t } = useTranslation()
   return (
     <>
-      <section className="wrap section" id="about">
-        <div className="grid">
+      <section id="about" className="wrap section">
+        <h2>{t('about')}</h2>
+        <div className="bio">
           <div>
-            <h2>{t('education')}</h2>
+            <p>{t('bio')}</p>
+            <p>{t('bio2')}</p>
+            <p>{t('location')}</p>
+          </div>
+          <aside>
+            <h3>{t('education')}</h3>
             {education.map((id) => (
               <div className="degree" key={id}>
                 <b>{t('degree.' + id)}</b>
-                <p>{t('school.' + id)}</p>
-                {id === 'engineering' && <strong>{t('graduation')}</strong>}
+                <small>{t('school.' + id)}</small>
+                {id === 'engineering' && <small>{t('graduation')}</small>}
               </div>
             ))}
-          </div>
-          <div>
-            <h2>{t('languages')}</h2>
-            {t('levels')
-              .split(';')
-              .map((v) => (
-                <p key={v}>{v}</p>
-              ))}
-            <h3>{t('about')}</h3>
-            <p>{t('bio')}</p>
-            <p>{t('bio2')}</p>
-          </div>
+          </aside>
         </div>
+        <details id="skills">
+          <summary className="row">
+            <b>{t('skills')}</b>
+          </summary>
+          {Object.entries(tools).map(([key, list]) => (
+            <p key={key}>
+              <b>{t('skill.' + key).split(';')[0]}</b> · {list.join(', ')}
+            </p>
+          ))}
+        </details>
+        <details>
+          <summary className="row">
+            <b>{t('languages')}</b>
+          </summary>
+          {t('levels')
+            .split(';')
+            .map((line) => (
+              <p key={line}>{line}</p>
+            ))}
+        </details>
       </section>
-      <section className="wrap section articles">
+      <section id="notes" className="wrap section">
         <h2>{t('notes')}</h2>
         {(['orbit', 'waste', 'socra'] as const).map((id, i) => (
           <details key={id}>
-            <summary>
-              {t('note' + (i + 1))}
-              <small>
-                {projects[id].name} ·{' '}
-                {t('reading', {
-                  count: Math.ceil(
-                    [
-                      t(id + '.architecture'),
-                      t(id + '.result'),
-                      t(id + '.limit'),
-                    ]
-                      .join(' ')
-                      .split(/\s+/).length / 200,
-                  ),
-                })}
-              </small>
+            <summary className="row">
+              <b>{t('note' + (i + 1))}</b>
+              <small>{projects[id].name}</small>
             </summary>
-            <Flow value={t(id + '.architecture')} />
+            <p>{t(id + '.insight')}</p>
             <p>{t(id + '.result')}</p>
             {id === 'orbit' && <p>{t('orbit.archive')}</p>}
             {id === 'waste' && <p>{t('waste.adaptation')}</p>}
-            <p>{t(id + '.limit')}</p>
-            <a className="source" href={route(id) + '/results'}>
-              {t('study')} →
-            </a>
+            <a href={route(id) + '/results'}>{t('research')} →</a>
           </details>
         ))}
       </section>
     </>
   )
 }
-
 function Flow({ value }: { value: string }) {
   return (
     <ol className="flow">
@@ -800,6 +700,7 @@ function App() {
       (target && document.getElementById(target)) ||
       document.getElementById('main')
     if (hash && el) {
+      if (el instanceof HTMLDetailsElement) el.open = true
       el.tabIndex = -1
       el.focus({ preventScroll: true })
       el.scrollIntoView()
@@ -818,8 +719,8 @@ function App() {
           <>
             <Hero />
             <Feature />
-            <Work />
             <More />
+            <Work />
             <About />
           </>
         )}
@@ -827,8 +728,7 @@ function App() {
       <footer id="contact">
         <div className="wrap section">
           <h2>{t('contact')}</h2>
-          <p>{t('seek')}</p>
-          <p>{t('location')}</p>
+
           <Social full />
           <div className="closing">
             <span>
