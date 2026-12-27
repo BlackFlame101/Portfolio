@@ -16,7 +16,7 @@
     "notes": "Notes"
   },
   "availability": "Je termine mes études à l’EMSI Rabat et je cherche un stage de fin d’études de 4 à 6 mois à partir de février 2027.",
-  "role": "Je suis étudiant ingénieur en intelligence artificielle au Maroc. J’ai commencé par le développement logiciel.",
+  "role": "Je suis étudiant ingénieur en intelligence artificielle et science des données au Maroc. J’ai commencé par le développement logiciel.",
   "intro": "J’aime créer des outils qui me servent au quotidien. J’ai développé un tuteur pour réviser mes cours, un assistant WhatsApp qui comprend la darija et un outil qui transforme des photos en modèles 3D.",
   "context": "En dernière année à l’EMSI Rabat, je m’appuie sur une expérience en développement logiciel, en IA générative et en automatisation acquise au sein de trois entreprises.",
   "location": "Maroc · Ouvert aux opportunités internationales",
@@ -26,9 +26,9 @@
   "photo": "Portrait de Badr-Eddine Benouari",
   "mail": "M’écrire",
   "projects": "Ce que j’ai construit",
-  "more": "D’autres projets",
+  "more": "Autres projets et essais",
   "all": "Voir tous les projets",
-  "experience": "Mes expériences professionnelles",
+  "experience": "Expérience professionnelle",
   "skills": "Compétences techniques",
   "used": "En pratique",
   "about": "Un peu plus sur moi",
@@ -51,22 +51,25 @@
   "limit": "Limites",
   "example": "Démonstration",
   "evidence": "Tableaux de résultats",
-  "notes": "Ce que j’ai appris",
+  "notes": "Notes techniques",
   "jobs": {
     "mobiconnect": {
       "date": "Juil. – août 2026 · Casablanca",
       "role": "Stagiaire en intelligence artificielle et automatisation",
-      "body": "Développement d’une plateforme locale d’audit Android avec ADB et MobSF.;Normalisation des constats, calcul déterministe des risques et génération de rapports HTML et PDF.;Intégration d’un système RAG proposant des mesures correctives à valider par un analyste.;Conteneurisation avec Docker et orchestration des audits avec n8n."
+      "body": "Développement d’une plateforme locale d’audit Android avec ADB et MobSF.;Normalisation des constats, calcul déterministe des risques et génération de rapports HTML et PDF.;Intégration d’un système RAG proposant des mesures correctives à valider par un analyste.;Conteneurisation avec Docker et orchestration des audits avec n8n.",
+      "summary": "J’ai créé un outil qui détecte les risques de sécurité sur Android et propose des correctifs à valider."
     },
     "talentmind": {
       "date": "Juil. – sept. 2025 · Rabat",
       "role": "Stagiaire en génie logiciel",
-      "body": "Conception dans Figma de l’interface d’une plateforme de recrutement assisté par IA.;Développement de l’interface web avec Next.js."
+      "body": "Conception dans Figma de l’interface d’une plateforme de recrutement assisté par IA.;Développement de l’interface web avec Next.js.",
+      "summary": "J’ai conçu et développé l’interface d’une plateforme de recrutement assisté par IA."
     },
     "digital": {
       "date": "Oct. 2023 – sept. 2024 · À distance",
       "role": "Développeur Next.js",
-      "body": "Participation à la migration d’une application mobile de Xamarin vers .NET MAUI.;Développement de fonctionnalités web avec Next.js pour les applications SaaS de clients."
+      "body": "Participation à la migration d’une application mobile de Xamarin vers .NET MAUI.;Développement de fonctionnalités web avec Next.js pour les applications SaaS de clients.",
+      "summary": "J’ai développé des fonctionnalités web pour des clients et participé à la migration d’une application mobile."
     }
   },
   "degree": {

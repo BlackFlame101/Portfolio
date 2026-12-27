@@ -186,6 +186,7 @@ export default function Viewer() {
         if (!w || !h) return
         renderer.setSize(w, h, false)
         camera.aspect = w / h
+        camera.fov = camera.aspect > 1.45 ? 35 : 36
         camera.updateProjectionMatrix()
         render()
       })

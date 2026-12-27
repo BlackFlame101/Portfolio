@@ -20,3 +20,18 @@ export const tools = {
   deploy: ['FastAPI', 'Docker', 'Redis', 'Celery', 'n8n'],
   software: ['TypeScript', 'Next.js', 'React', 'Node.js', 'Spring Boot'],
 } as const
+
+export const logos: Readonly<Partial<Record<string, string>>> = {
+  Gemini: 'googlegemini',
+  Anthropic: 'anthropic',
+  Python: 'python',
+  PyTorch: 'pytorch',
+  OpenCV: 'opencv',
+  'Three.js': 'threedotjs',
+  PostgreSQL: 'postgresql',
+  Spark: 'apachespark',
+  FastAPI: 'fastapi',
+  Docker: 'docker',
+  TypeScript: 'typescript',
+  React: 'react',
+}

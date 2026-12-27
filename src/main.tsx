@@ -7,7 +7,7 @@ import '@fontsource-variable/geist'
 import '@fontsource-variable/jetbrains-mono'
 import './index.css'
 import { assetUrl } from './lib/assetUrl'
-import { expertise, tools } from './content/expertise'
+import { expertise, tools, logos } from './content/expertise'
 import { education, experience } from './content/experience'
 import {
   projects,
@@ -71,7 +71,7 @@ function Tags({ items }: { items: readonly string[] }) {
   )
 }
 
-function CV() {
+function CV({ compact = true }: { compact?: boolean }) {
   const { t, i18n } = useTranslation()
   return (
     <a
@@ -80,7 +80,7 @@ function CV() {
       download
       href={assetUrl('cv/cv-' + i18n.language + '.pdf')}
     >
-      {t('cvShort')} <Icon name="down" />
+      {t(compact ? 'cvShort' : 'cv')} <Icon name="down" />
     </a>
   )
 }
@@ -194,11 +194,7 @@ function Social({ full = false }: { full?: boolean }) {
         <Icon name="mail" />
         {full ? t('email') : t('mail')}
       </a>
-      {full && (
-        <>
-          <CopyEmail />
-        </>
-      )}
+      {full ? <CopyEmail /> : <CV compact={false} />}
     </div>
   )
 }
@@ -238,7 +234,7 @@ function Actions({ id, inside = false }: { id: Project; inside?: boolean }) {
           {t(id === 'waste' || id === 'food' ? 'study' : id + '.action')} →
         </a>
       )}
-      {inside && 'github' in p && <a href={p.github}>GitHub ↗</a>}
+      {'github' in p && <a href={p.github}>GitHub ↗</a>}
       {inside && id === 'waste' && (
         <a href={wasteEvidence}>{t('evidence')} ↗</a>
       )}
@@ -421,7 +417,6 @@ function More() {
               <>
                 <Clip air />
                 <Actions id="air" />
-                <a href={projects.air.github}>GitHub ↗</a>
               </>
             ) : (
               <>
@@ -448,7 +443,18 @@ function Skills() {
         {expertise.map(({ key, refs }) => (
           <article key={key}>
             <h3>{t('skill.' + key).split(';')[0]}</h3>
-            <p>{tools[key].join(' · ')}</p>
+            <ul className="technologies">
+              {tools[key].map((tool) => (
+                <li key={tool}>
+                  {logos[tool] && (
+                    <svg aria-hidden="true">
+                      <use href={assetUrl('skills.svg') + '#' + logos[tool]} />
+                    </svg>
+                  )}
+                  {tool}
+                </li>
+              ))}
+            </ul>
             <div>
               {refs.map((id) => (
                 <a key={id} href={'#' + id}>
@@ -474,6 +480,9 @@ function Work() {
             <span>
               {t('jobs.' + id + '.role')}
               <small>{t('jobs.' + id + '.date')}</small>
+              <span className="job-summary">
+                {t('jobs.' + id + '.summary')}
+              </span>
             </span>
           </summary>
           <ul>
@@ -511,16 +520,14 @@ function About() {
             ))}
           </aside>
         </div>
-        <details>
-          <summary className="row">
-            <b>{t('languages')}</b>
-          </summary>
+        <div className="languages">
+          <h3>{t('languages')}</h3>
           {t('levels')
             .split(';')
             .map((line) => (
-              <p key={line}>{line}</p>
+              <span key={line}>{line}</span>
             ))}
-        </details>
+        </div>
       </section>
       <section id="notes" className="wrap section">
         <h2>{t('notes')}</h2>

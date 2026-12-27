@@ -16,7 +16,7 @@
     "notes": "Notes"
   },
   "availability": "I’m finishing my degree at EMSI Rabat and looking for a 4–6 month internship starting in February 2027 or later.",
-  "role": "I’m an AI engineering student from Morocco with a background in software development.",
+  "role": "I’m an AI and Data Science engineering student from Morocco with a background in software development.",
   "intro": "I like building things I can use. That’s how I ended up with a tutor for my university courses, a WhatsApp assistant that understands Darija and a way to turn photos into 3D models.",
   "context": "I’m a final-year engineering student at EMSI Rabat with experience in software development, generative AI and automation across three companies.",
   "location": "Morocco · Open to international opportunities",
@@ -26,9 +26,9 @@
   "photo": "Portrait of Badr-Eddine Benouari",
   "mail": "Email me",
   "projects": "Things I’ve built",
-  "more": "Other projects",
+  "more": "Smaller projects & experiments",
   "all": "View all projects",
-  "experience": "Where I’ve worked",
+  "experience": "Experience",
   "skills": "Technical skills",
   "used": "Used in",
   "about": "A little about me",
@@ -51,22 +51,25 @@
   "limit": "Limitations",
   "example": "Demonstration",
   "evidence": "Experiment tables",
-  "notes": "Things I’ve learned",
+  "notes": "Engineering notes",
   "jobs": {
     "mobiconnect": {
       "date": "Jul – Aug 2026 · Casablanca",
       "role": "AI & Automation Engineering Intern",
-      "body": "Built a local Android audit platform with ADB device checks and MobSF app analysis.;Normalized findings, calculated deterministic risk scores and generated HTML and PDF reports.;Integrated a RAG pipeline that proposes remediation steps for human review.;Containerized the platform with Docker and orchestrated audits with n8n."
+      "body": "Built a local Android audit platform with ADB device checks and MobSF app analysis.;Normalized findings, calculated deterministic risk scores and generated HTML and PDF reports.;Integrated a RAG pipeline that proposes remediation steps for human review.;Containerized the platform with Docker and orchestrated audits with n8n.",
+      "summary": "I built a tool that checks Android apps and devices for security risks and suggests fixes for review."
     },
     "talentmind": {
       "date": "Jul – Sep 2025 · Rabat",
       "role": "Software Engineering Intern",
-      "body": "Designed the interface for an AI-assisted recruitment platform in Figma.;Implemented the web interface in Next.js."
+      "body": "Designed the interface for an AI-assisted recruitment platform in Figma.;Implemented the web interface in Next.js.",
+      "summary": "I designed and built the interface for an AI-assisted recruitment platform."
     },
     "digital": {
       "date": "Oct 2023 – Sep 2024 · Remote",
       "role": "Next.js Developer",
-      "body": "Helped migrate a mobile application from Xamarin to .NET MAUI.;Developed frontend features for client SaaS applications using Next.js."
+      "body": "Helped migrate a mobile application from Xamarin to .NET MAUI.;Developed frontend features for client SaaS applications using Next.js.",
+      "summary": "I built web features for clients and helped migrate a mobile app."
     }
   },
   "degree": {
