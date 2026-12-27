@@ -1,23 +1,37 @@
-import React, { useEffect, useState } from 'react'
+import React, { lazy, Suspense, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-
 import { useTranslation } from 'react-i18next'
 import './i18n'
+import '@fontsource-variable/geist'
+import '@fontsource-variable/jetbrains-mono'
 import './index.css'
 import { assetUrl } from './lib/assetUrl'
 import { expertise } from './content/expertise'
-import { experience, education } from './content/experience'
-import { projects } from './content/projects'
+import { education, experience } from './content/experience'
+import {
+  projects,
+  featured,
+  additional,
+  studyIds,
+  route,
+  socraScreens,
+  wasteEvidence,
+  type Study,
+  type Project,
+} from './content/projects'
 import { socials } from './content/socials'
-import { sendMessage, inboxReady } from './lib/formspree'
-import { guestbookReady, GiscusWidget } from './components/GiscusWidget'
-
-import '@fontsource/poppins/latin-400.css'
-import '@fontsource/poppins/latin-500.css'
-import '@fontsource/poppins/latin-600.css'
-import '@fontsource/poppins/latin-700.css'
-
+const Viewer = lazy(() => import('./components/Viewer'))
 const paths = {
+  layers: 'M2 7L12 2L22 7L12 12Z M2 12L12 17L22 12 M2 17L12 22L22 17',
+  chart: 'M3 3V21H21 M8 16V12 M13 16V6 M18 16V9',
+  cube: 'M12 2L22 7V17L12 22L2 17V7Z M2 7L12 12L22 7 M12 12V22',
+  database:
+    'M3 6C3 1 21 1 21 6S3 11 3 6V18C3 23 21 23 21 18V6 M3 12C3 17 21 17 21 12',
+  server: 'M2 4H22V10H2Z M2 14H22V20H2Z M6 7H7 M6 17H7',
+  code: 'M7 7L2 12L7 17 M17 7L22 12L17 17 M14 3L10 21',
+  arrow: 'M4 12H20M14 6L20 12L14 18',
+  down: 'M12 3V16M6 10L12 16L18 10 M4 17V21H20V17',
+  menu: 'M3 6H21 M3 12H21 M3 18H21',
   mail: 'M2 5H22V19H2Z M2 6L12 13L22 6',
   file: 'M5 2H14L19 7V22H5Z M14 2V7H19 M9 12H15 M9 16H15',
   moon: 'M21 13A9 9 0 1 1 11 3A7 7 0 0 0 21 13Z',
@@ -55,301 +69,623 @@ function Tags({ items }: { items: readonly string[] }) {
     </ul>
   )
 }
-function App() {
+
+function CV() {
   const { t, i18n } = useTranslation()
-  const [language, setLanguage] = useState<'en' | 'fr'>(
-    i18n.language === 'fr' ? 'fr' : 'en',
+  return (
+    <a
+      className="btn cv"
+      aria-label={t('cv')}
+      download
+      href={assetUrl('cv/cv-' + i18n.language + '.pdf')}
+    >
+      <Icon name="down" />
+      {t('cv')}
+    </a>
   )
+}
+function Header() {
+  const { t, i18n } = useTranslation()
+  const [open, setOpen] = useState(false)
   const [dark, setDark] = useState(
     () => localStorage.getItem('theme') === 'dark',
   )
-  const [inboxStatus, setInboxStatus] = useState<
-    'idle' | 'sending' | 'success' | 'error'
-  >('idle')
   useEffect(() => {
     const theme = dark ? 'dark' : 'light'
     document.documentElement.dataset.theme = theme
-    document
-      .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', dark ? '#111827' : '#f7f8fa')
     localStorage.setItem('theme', theme)
+    document
+      .querySelector('meta[name=theme-color]')
+      ?.setAttribute('content', dark ? '#101827' : '#f8fafc')
   }, [dark])
-  const changeLanguage = (next: 'en' | 'fr') => {
-    void i18n.changeLanguage(next)
-    localStorage.setItem('lang', next)
-    document.documentElement.lang = next
-    setLanguage(next)
+  function switchLang() {
+    const lang = i18n.language === 'en' ? 'fr' : 'en'
+    document.documentElement.lang = lang
+    localStorage.setItem('lang', lang)
+    void i18n.changeLanguage(lang)
   }
-
-  const submitInbox = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    const form = event.currentTarget
-    setInboxStatus('sending')
-    const result = await sendMessage(new FormData(event.currentTarget))
-    setInboxStatus(result ? 'success' : 'error')
-    if (result) form.reset()
-  }
-
-  const email = 'mailto:' + t('meta.email')
+  return (
+    <header
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') {
+          setOpen(false)
+          document.getElementById('menu')?.focus()
+        }
+      }}
+    >
+      <div className="wrap bar">
+        <a
+          className="brand"
+          href="#home"
+          aria-label={t('nav.home')}
+          onClick={() => setOpen(false)}
+        >
+          BE<span>.</span>
+        </a>
+        <button
+          className="menu"
+          id="menu"
+          aria-expanded={open}
+          aria-controls="links"
+          aria-label={t('nav.menu')}
+          onClick={() => setOpen(!open)}
+        >
+          <Icon name="menu" />
+        </button>
+        <nav id="links" className={open ? 'open' : ''}>
+          {['projects', 'experience', 'skills', 'about', 'contact'].map((k) => (
+            <a href={'#' + k} key={k} onClick={() => setOpen(false)}>
+              {t('nav.' + k)}
+            </a>
+          ))}
+        </nav>
+        <div className="tools">
+          <button onClick={switchLang} aria-label={t('nav.lang')}>
+            {i18n.language === 'en' ? 'FR' : 'EN'}
+          </button>
+          <button
+            aria-pressed={dark}
+            aria-label={t('nav.dark')}
+            onClick={() => setDark(!dark)}
+          >
+            <Icon name={dark ? 'sun' : 'moon'} />
+          </button>
+          <CV />
+        </div>
+      </div>
+    </header>
+  )
+}
+function Social({ full = false }: { full?: boolean }) {
+  const { t } = useTranslation()
+  return (
+    <div className="social">
+      {socials.map((s) => (
+        <a key={s.label} href={s.url}>
+          <Icon name={s.label} />
+          {s.label}
+        </a>
+      ))}
+      <a href={'mailto:' + t('email')}>
+        <Icon name="mail" />
+        {full ? t('email') : t('mail')}
+      </a>
+      {full && <CV />}
+    </div>
+  )
+}
+function Hero() {
+  const { t } = useTranslation()
+  return (
+    <section id="home" className="hero">
+      <div className="wrap">
+        <div>
+          <div className="status">{t('availability')}</div>
+          <h1>
+            {t('name')} <span>{t('surname')}</span>
+          </h1>
+          <p className="role">{t('role')}</p>
+          <p className="intro">{t('intro')}</p>
+          <p>{t('context')}</p>
+          <div className="facts">
+            <span>{t('location')}</span>
+            <span>{t('graduation')}</span>
+          </div>
+          <div className="actions">
+            <a href="#projects" className="btn primary">
+              {t('explore')}
+              <Icon name="arrow" />
+            </a>
+            <CV />
+          </div>
+          <Social />
+        </div>
+        <img
+          className="portrait"
+          src={assetUrl('images/portrait.jpeg')}
+          alt={t('photo')}
+        />
+      </div>
+    </section>
+  )
+}
+function Actions({ id, inside = false }: { id: Project; inside?: boolean }) {
+  const { t } = useTranslation()
+  const p = projects[id]
+  return (
+    <div className="actions">
+      {'live' in p && (
+        <a className="btn primary" href={p.live}>
+          <Icon name="external" />
+          {t(id === 'waste' ? 'demo' : 'live')}
+        </a>
+      )}
+      {!inside && id !== 'applyr' && id !== 'air' && (
+        <a className={'btn ' + ('live' in p ? '' : 'primary')} href={route(id)}>
+          {t(
+            id === 'orbit'
+              ? 'research'
+              : id === 'delege'
+                ? 'architecture'
+                : 'study',
+          )}
+          <Icon name="arrow" />
+        </a>
+      )}
+      {'github' in p && (
+        <a className="source" href={p.github}>
+          <Icon name="GitHub" />
+          GitHub
+        </a>
+      )}
+      {inside && id === 'waste' && (
+        <a className="source" href={wasteEvidence}>
+          {t('evidence')}
+        </a>
+      )}
+    </div>
+  )
+}
+function Demo({ id }: { id: 'socra' | 'delege' }) {
+  const { t } = useTranslation()
+  const [i, setI] = useState(0)
+  const part = (key: string) => t(id + '.' + key).split(';')[i]
+  const socra = id === 'socra'
+  return (
+    <div className={'demo ' + id}>
+      <div className="switch">
+        {t(socra ? 'socra.modes' : 'delege.languages')
+          .split(';')
+          .map((v, j) => (
+            <button key={v} aria-pressed={i === j} onClick={() => setI(j)}>
+              {v}
+            </button>
+          ))}
+      </div>
+      {socra ? (
+        <>
+          <a
+            href={assetUrl(socraScreens[i])}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={t('socra.zoom')}
+          >
+            <img src={assetUrl(socraScreens[i])} alt={part('captions')} />
+            <Icon name="external" />
+          </a>
+          <p aria-live="polite">{part('captions')}</p>
+        </>
+      ) : (
+        <>
+          <small>{t('delege.sample')}</small>
+          <div
+            className="chat"
+            aria-live="polite"
+            lang={['ary', 'ar', 'fr', 'en'][i]}
+          >
+            <p dir="auto">{part('questions')}</p>
+            <p dir="auto">{part('answers')}</p>
+          </div>
+          <small>{t('delege.source')}</small>
+        </>
+      )}
+    </div>
+  )
+}
+function Clip({ air = false }: { air?: boolean }) {
+  const { t } = useTranslation()
+  return (
+    <video
+      controls
+      playsInline
+      preload="none"
+      muted
+      loop={!air}
+      aria-label={t(air ? 'air.video' : 'orbit.video')}
+      poster={assetUrl(air ? 'media/air.webp' : 'media/vessel.png')}
+      src={assetUrl(air ? 'media/air.mp4' : 'media/vessel.mp4')}
+    />
+  )
+}
+function Feature() {
+  const { t } = useTranslation()
+  return (
+    <section id="projects" className="wrap section">
+      <h2>{t('projects')}</h2>
+      {featured.map((id, i) => (
+        <article key={id} id={id} className="feature">
+          {id === 'orbit' ? (
+            <div className="orbit">
+              <Clip />
+              <a className="viewerLink" href={route('orbit') + '/viewer'}>
+                <Icon name="cube" />
+                {t('orbit.open')}
+              </a>
+            </div>
+          ) : (
+            <Demo id={id} />
+          )}
+          <div>
+            <div className="label">
+              0{i + 1} / {t(id + '.category')}
+            </div>
+            <h3>{projects[id].name}</h3>
+            <b>{t(id + '.tag')}</b>
+            <p>{t(id + '.summary')}</p>
+            <ul>
+              {t(id + '.focus')
+                .split(';')
+                .map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+            </ul>
+            <Tags items={projects[id].stack} />
+            <Actions id={id} />
+          </div>
+        </article>
+      ))}
+      <a className="source" href="#more">
+        {t('all')} ↓
+      </a>
+    </section>
+  )
+}
+function Work() {
+  const { t } = useTranslation()
   return (
     <>
-      <a className="skip" href="#main">
-        {t('a11y.skip')}
-      </a>
-      <header>
-        <button
-          aria-label={t('language.label')}
-          onClick={() => changeLanguage(language === 'en' ? 'fr' : 'en')}
-        >
-          {language === 'en' ? 'FR' : 'EN'}
-        </button>
-        <button
-          aria-label={t('theme')}
-          aria-pressed={dark}
-          onClick={() => setDark(!dark)}
-        >
-          <Icon name={dark ? 'sun' : 'moon'} />
-        </button>
-      </header>
-      <main id="main">
-        <section id="home">
-          <div className="wrap hero">
-            <div>
-              <h1>
-                {t('hero.first')} <span>{t('hero.last')}</span>
-              </h1>
-              <p className="role">{t('hero.role')}</p>
-              <p>{t('hero.intro')}</p>
-              <div className="actions">
-                <a className="button primary" href="#contact">
-                  <Icon name="mail" />
-                  {t('hero.talk')}
-                </a>
-                <a className="button" download href={assetUrl(`cv/cv-${language}.pdf`)}>
-                  <Icon name="file" />
-                  {t('hero.cv')}
-                </a>
+      <section className="tint" id="experience">
+        <div className="wrap section">
+          <h2>{t('experience')}</h2>
+          {experience.map(({ id, company, stack }) => (
+            <article className="job" key={id} id={id}>
+              <div>
+                <h3>{company}</h3>
+                <small>{t('jobs.' + id + '.date')}</small>
               </div>
-              <div className="socials">
-                {socials.map((s) => (
-                  <a key={s.label} href={s.url} aria-label={s.label}>
-                    <Icon name={s.label} />
-                  </a>
-                ))}
-              </div>
-            </div>
-            <div className="portrait">
-              <img
-                src={assetUrl('images/portrait.jpeg')}
-                alt={t('about.photoAlt')}
-              />
-              <span aria-hidden="true">👋</span>
-            </div>
-          </div>
-        </section>
-        <section id="about">
-          <div className="narrow">
-            <h2>{t('about.title')}</h2>
-            <p>{t('about.p1')}</p>
-            <p>{t('about.p2')}</p>
-            <p>
-              {t('about.location')} · {t('about.languages')}
-            </p>
-          </div>
-        </section>
-        <section id="expertise">
-          <h2>{t('expertise.title')}</h2>
-          <p>{t('expertise.intro')}</p>
-          <div className="wrap skills">
-            {expertise.map(({ key, tools }) => (
-              <article key={key}>
-                <h3>{t(`expertise.items.${key}.title`)}</h3>
-                <p>{t(`expertise.items.${key}.description`)}</p>
+              <div>
+                <b>{t('jobs.' + id + '.role')}</b>
                 <ul>
-                  {tools.map((tool) => (
-                    <li key={tool}>{tool}</li>
-                  ))}
+                  {t('jobs.' + id + '.body')
+                    .split(';')
+                    .map((s) => (
+                      <li key={s}>{s}</li>
+                    ))}
                 </ul>
-              </article>
-            ))}
-          </div>
-        </section>
-        <section id="experience">
-          <h2>{t('experience.title')}</h2>
-          <p>{t('experience.intro')}</p>
-          <div className="narrow jobs">
-            {experience.map(({ key, stack }) => {
-              const base = 'experience.items.' + key
-              return (
-                <article key={key}>
-                  <h3>{t(base + '.title')}</h3>
-                  <strong>{t(base + '.company')}</strong>
-                  <small>
-                    <Icon name="calendar" />
-                    {t(base + '.dates')}
-                  </small>
-                  <ul>
-                    <li>{t(base + '.description')}</li>
-                  </ul>
-                  <Tags items={stack} />
-                </article>
-              )
-            })}
-            <details>
-              <summary>{t('experience.education')}</summary>
-              {education.map(({ key }) => {
-                const base = 'experience.educationItems.' + key
-                return (
-                  <div key={key}>
-                    <h3>{t(base + '.title')}</h3>
-                    {t(base + '.school')} · {t(base + '.dates')}
-                  </div>
-                )
-              })}
-            </details>
-          </div>
-        </section>
-        <section id="projects">
-          <h2>{t('projects.title')}</h2>
-          <p>{t('projects.intro')}</p>
-          <div className="wrap projects">
-            {projects.map((project) => {
-              const base = 'projects.items.' + project.key
-              return (
-                <article key={project.key}>
-                  <img
-                    loading="lazy"
-                    src={assetUrl(project.image)}
-                    alt={t(base + '.' + project.imageAltKey)}
-                  />
-                  <h3>{t(base + '.title')}</h3>
-                  <p>{t(base + '.description')}</p>
-                  <Tags items={project.stack} />
-                  <div className="actions">
-                    {project.live && (
-                      <a className="button primary" href={project.live}>
-                        <Icon name="external" />
-                        {t('projects.live')}
-                      </a>
-                    )}
-                    <a
-                      className={project.live ? 'button' : 'button primary'}
-                      href={project.github}
-                    >
-                      <Icon name="GitHub" />
-                      {t('projects.source')}
+                <Tags items={stack} />
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section className="wrap section" id="skills">
+        <h2>{t('skills')}</h2>
+        <div className="skills">
+          {expertise.map(({ key, icon, refs }) => {
+            const [title, body] = t('skill.' + key).split(';')
+            return (
+              <article key={key}>
+                <h3>
+                  <Icon name={icon} />
+                  {title}
+                </h3>
+                <p>{body}</p>
+                <div className="refs">
+                  {t('used')} →{' '}
+                  {refs.map((ref) => (
+                    <a key={ref} href={'#' + ref}>
+                      {ref === 'mobiconnect'
+                        ? 'Mobiconnect'
+                        : projects[ref].name}
                     </a>
-                  </div>
-                </article>
-              )
-            })}
-          </div>
-        </section>
-        <section id="contact">
-          <h2>{t('contact.title')}</h2>
-          <p>{t('contact.subtitle')}</p>
-          <div className="contacts">
-            <article>
-              <Icon name="mail" />
-              <h3>{t('contact.emailMe')}</h3>
-              <a className="button primary" href={email}>
-                {t('meta.email')}
-              </a>
+                  ))}
+                </div>
+              </article>
+            )
+          })}
+        </div>
+      </section>
+    </>
+  )
+}
+function More() {
+  const { t } = useTranslation()
+  return (
+    <section id="more" className="tint">
+      <div className="wrap section">
+        <h2>{t('more')}</h2>
+        <div className="grid">
+          {additional.map((id) => (
+            <article id={id} key={id}>
+              <div className="label">{t(id + '.category')}</div>
+              <h3>{projects[id].name}</h3>
+              <p>{t(id + '.summary')}</p>
+              <Tags items={projects[id].stack} />
+              {id === 'applyr' ? (
+                <details>
+                  <summary>{t('audit')}</summary>
+                  <p>{t('applyr.result')}</p>
+                </details>
+              ) : (
+                <Actions id={id} />
+              )}
+              {id === 'air' && <Clip air />}
             </article>
-            <article>
-              <Icon name="LinkedIn" />
-              <h3>{socials[1].label}</h3>
-              <a className="button" href={socials[1].url}>
-                {t('contact.connect')}
-              </a>
-            </article>
-            {inboxReady && (
-              <details>
-                <summary>{t('contact.directInbox')}</summary>
-                <form
-                  id="panel-inbox"
-                  className="contact-form"
-                  onSubmit={submitInbox}
-                >
-                  <label>
-                    {t('contact.name')} *
-                    <input
-                      name="name"
-                      required
-                      maxLength={100}
-                      autoComplete="name"
-                      placeholder={t('contact.namePlaceholder')}
-                    />
-                  </label>
-                  <label>
-                    {t('contact.email')} *
-                    <input
-                      type="email"
-                      name="email"
-                      required
-                      autoComplete="email"
-                    />
-                  </label>
-                  <label>
-                    {t('contact.message')} *
-                    <textarea
-                      name="message"
-                      required
-                      rows={4}
-                      placeholder={t('contact.messagePlaceholder')}
-                    />
-                  </label>
-                  <button
-                    className="button button-dark submit-button"
-                    disabled={!inboxReady || inboxStatus === 'sending'}
-                  >
-                    {inboxStatus === 'sending'
-                      ? t('contact.sending')
-                      : `↗ ${t('contact.send')}`}
-                  </button>
-                  {!inboxReady && (
-                    <p className="form-error">
-                      {t('contact.inboxOffline')}{' '}
-                      <a href={`mailto:${t('meta.email')}`}>
-                        {t('contact.emailMe')}
-                      </a>
-                    </p>
-                  )}
-                  {inboxStatus === 'success' && (
-                    <p role="status" className="form-success">
-                      {t('contact.sendSuccess')}
-                    </p>
-                  )}
-                  {inboxStatus === 'error' && (
-                    <p role="alert" className="form-error">
-                      {t('contact.sendError')}
-                    </p>
-                  )}
-                </form>
-              </details>
-            )}
-            {guestbookReady && (
-              <details>
-                <summary>{t('contact.guestbook')}</summary>
-                <GiscusWidget language={language} dark={dark} />
-              </details>
-            )}
-          </div>
-        </section>
-      </main>
-      <footer>
-        <nav aria-label={t('nav.label')}>
-          {['about', 'expertise', 'experience', 'projects', 'contact'].map(
-            (id) => (
-              <a key={id} href={'#' + id}>
-                {t('nav.' + id)}
-              </a>
-            ),
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+function About() {
+  const { t } = useTranslation()
+  return (
+    <section className="wrap section" id="about">
+      <div className="grid">
+        <div>
+          <h2>{t('education')}</h2>
+          {education.map((id) => (
+            <div className="degree" key={id}>
+              <b>{t('degree.' + id)}</b>
+              <p>{t('school.' + id)}</p>
+              {id === 'engineering' && <strong>{t('graduation')}</strong>}
+            </div>
+          ))}
+        </div>
+        <div>
+          <h2>{t('languages')}</h2>
+          {t('levels')
+            .split(';')
+            .map((v) => (
+              <p key={v}>{v}</p>
+            ))}
+          <h3>{t('about')}</h3>
+          <p>{t('bio')}</p>
+          <p>{t('bio2')}</p>
+        </div>
+      </div>
+      <h3>{t('notes')}</h3>
+      <div className="notes">
+        <a href={route('orbit') + '/results'}>{t('note1')} →</a>
+        <a href={route('waste') + '/results'}>{t('note2')} →</a>
+      </div>
+    </section>
+  )
+}
+
+function Flow({ value }: { value: string }) {
+  return (
+    <ol className="flow">
+      {value.split(';').map((s) => (
+        <li key={s}>{s}</li>
+      ))}
+    </ol>
+  )
+}
+function Evidence({ id }: { id: 'food' | 'waste' }) {
+  const { t, i18n } = useTranslation()
+  const waste = id === 'waste'
+  const rows = waste
+    ? ([
+        ['WasteCNN', 0.71, 0.23],
+        ['MobileNetV3 Small', 0.92, 0.51],
+        ['MobileNetV3 Large', 0.94, 0.56],
+        ['EfficientNet-B0', 0.95, 0.54],
+      ] as const)
+    : ([
+        ['Casablanca', 6772, 1001411.5],
+        ['Rabat', 3533, 542624],
+      ] as const)
+  return (
+    <table>
+      <caption>{t(id + '.table')}</caption>
+      <thead>
+        <tr>
+          {(waste
+            ? [t('waste.model'), 'TrashNet', 'RealWaste']
+            : t('food.head').split(';')
+          ).map((v) => (
+            <th key={v}>{v}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map(([label, ...numbers]) => (
+          <tr key={label}>
+            <th scope="row">{label}</th>
+            {numbers.map((n, i) => (
+              <td key={i}>{n.toLocaleString(i18n.language)}</td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}
+function DelegeScreens() {
+  const { t } = useTranslation()
+  const [index, setIndex] = useState(0)
+  const src = assetUrl(
+    'media/' + ['agent', 'knowledge', 'shopify'][index] + '.png',
+  )
+  return (
+    <div className="dashboard">
+      <div className="switch">
+        {t('delege.screens')
+          .split(';')
+          .map((label, i) => (
+            <button
+              key={label}
+              aria-pressed={index === i}
+              onClick={() => setIndex(i)}
+            >
+              {label}
+            </button>
+          ))}
+      </div>
+      <a href={src} target="_blank" rel="noreferrer">
+        <img src={src} alt={t('delege.alt').split(';')[index]} />
+      </a>
+    </div>
+  )
+}
+function CaseStudy({ id }: { id: Study }) {
+  const { t } = useTranslation()
+  return (
+    <article className="wrap case section">
+      <a className="source" href={'#' + id}>
+        ← {t('back')}
+      </a>
+      <div className="label">{t(id + '.category')}</div>
+      <h1>{projects[id].name}</h1>
+      <b>{t(id + '.tag')}</b>
+      <p>{t(id + '.summary')}</p>
+      <Tags items={projects[id].stack} />
+      <Actions id={id} inside />
+      <h2>{t('contribution')}</h2>
+      <p>{t(id + '.contribution')}</p>
+      <h2>{t('architecture')}</h2>
+      <Flow value={t(id + '.architecture')} />
+      {id === 'food' && <Flow value={t('food.stream')} />}
+      <h2>{t('decision')}</h2>
+      <p>{t(id + '.decision')}</p>
+      <h2 id="results">{t('result')}</h2>
+      <p>{t(id + '.result')}</p>
+      {(id === 'waste' || id === 'food') && <Evidence id={id} />}
+      {id === 'orbit' && (
+        <figure>
+          <img src={assetUrl('media/mug.png')} alt={t('orbit.compare')} />
+          <figcaption>{t('orbit.compare')}</figcaption>
+        </figure>
+      )}
+      <h2>{t('limit')}</h2>
+      <p>{t(id + '.limit')}</p>
+      {(id === 'delege' || id === 'socra') && (
+        <>
+          <h2>{t('example')}</h2>
+          <Demo id={id} />
+          {id === 'socra' && (
+            <aside className="lesson">
+              <b>{t('socra.reference')}</b>
+              <code>@task(retries=2, retry_delay_seconds=10)</code>
+              <p>{t('socra.check')}</p>
+            </aside>
           )}
-          <a href="#home" aria-label={t('a11y.backToTop')}>
-            ↑
-          </a>
-        </nav>
+          {id === 'delege' && <DelegeScreens />}
+          <details className="tour">
+            <summary>{t('tour')}</summary>
+            <video
+              controls
+              muted
+              playsInline
+              preload="none"
+              aria-label={t(id + '.tour')}
+              src={assetUrl('media/' + id + '.mp4')}
+              poster={assetUrl(
+                id === 'socra' ? socraScreens[0] : 'media/agent.png',
+              )}
+            />
+            <p>{t(id + '.tour')}</p>
+          </details>
+        </>
+      )}
+      {id === 'orbit' && (
+        <>
+          <h2 id="viewer">{t('orbit.open')}</h2>
+          <div className="comparison">
+            <figure>
+              <img src={assetUrl('media/photo.webp')} alt={t('orbit.photo')} />
+              <figcaption>{t('orbit.photo')}</figcaption>
+            </figure>
+            <Clip />
+          </div>
+          <Suspense fallback={<p>{t('load')}</p>}>
+            <Viewer />
+          </Suspense>
+        </>
+      )}
+      <a className="source end" href={'#' + id}>
+        ← {t('back')}
+      </a>
+    </article>
+  )
+}
+function App() {
+  const { t } = useTranslation()
+  const [hash, setHash] = useState(location.hash)
+  const id = studyIds.find(
+    (k) => hash === route(k) || hash.startsWith(route(k) + '/'),
+  )
+  useEffect(() => {
+    const update = () => setHash(location.hash)
+    window.addEventListener('hashchange', update)
+    return () => window.removeEventListener('hashchange', update)
+  }, [])
+  useEffect(() => {
+    document.title =
+      (id ? projects[id].name : t('role')) +
+      ' · ' +
+      t('name') +
+      ' ' +
+      t('surname')
+  }, [id, t])
+  useEffect(() => {
+    const target = id ? hash.split('/')[3] : hash.slice(1)
+    const el =
+      (target && document.getElementById(target)) ||
+      document.getElementById('main')
+    if (hash && el) {
+      el.tabIndex = -1
+      el.focus({ preventScroll: true })
+      el.scrollIntoView()
+    }
+  }, [hash, id])
+  return (
+    <>
+      <a className="skip" href={id ? route(id) + '/main' : '#main'}>
+        {t('nav.skip')}
+      </a>
+      <Header />
+      <main id="main">
+        {id ? (
+          <CaseStudy key={id} id={id} />
+        ) : (
+          <>
+            <Hero />
+            <Feature />
+            <Work />
+            <More />
+            <About />
+          </>
+        )}
+      </main>
+      <footer id="contact">
+        <div className="wrap section">
+          <h2>{t('contact')}</h2>
+          <p>{t('seek')}</p>
+          <p>{t('location')}</p>
+          <Social full />
+        </div>
       </footer>
     </>
   )

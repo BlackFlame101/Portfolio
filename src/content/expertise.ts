@@ -1,8 +1,8 @@
 export const expertise = [
-  { key: 'rag', tools: ['RAG', 'pgvector', 'Gemini'] },
-  { key: 'automation', tools: ['n8n', 'ADB', 'MobSF'] },
-  { key: 'fullstack', tools: ['Next.js', 'Node.js', 'Supabase'] },
-  { key: 'ml', tools: ['Python', 'NLP', 'MediaPipe Tasks Vision'] },
-  { key: 'backend', tools: ['FastAPI', 'PostgreSQL', 'MongoDB'] },
-  { key: 'mlops', tools: ['Docker', 'Git', 'Azure'] },
+  { key: 'gen', icon: 'layers', refs: ['socra', 'delege', 'mobiconnect'] },
+  { key: 'ml', icon: 'chart', refs: ['waste', 'socra'] },
+  { key: 'vision', icon: 'cube', refs: ['orbit', 'air'] },
+  { key: 'data', icon: 'database', refs: ['food', 'applyr'] },
+  { key: 'deploy', icon: 'server', refs: ['delege', 'mobiconnect'] },
+  { key: 'software', icon: 'code', refs: ['socra', 'delege', 'air'] },
 ] as const

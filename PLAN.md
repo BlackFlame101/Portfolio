@@ -1,7 +1,12 @@
 # Portfolio Plan — Badr-Eddine Benouari
 
-A bilingual (EN/FR), single-page, neo-brutalist portfolio hosted on GitHub Pages.
-The visual style follows the reference site (thick black borders, hard offset shadows, yellow/pink/teal/purple palette, tilted sticker badges, mono labels). All code, copy, illustrations and assets are original and come from my CVs and projects.
+## Current applied AI portfolio
+
+This revision supersedes conflicting visual, content and contact decisions in the original plan below. Keep the bilingual portfolio on GitHub Pages with light and dark themes, Geist, JetBrains Mono, a sticky navigation bar and localized CVs. Use a lazy-loaded Three.js viewer for Orbit, with a video fallback. Keep email and profile links in place of the guestbook and inbox.
+
+Lead with February 2027 availability and expected graduation in August 2027. Show Socra, Orbit and Délégé before experience and skills. Follow with WasteSorter, FastFood, Applyr and AirWriter, then education, languages, background and contact. Use hash routes for the five technical case studies. The author confirmed building Socra, Orbit and Délégé. Keep illustrative replies labeled and separate measured results from examples. Use TalentMind as the employer name.
+
+## Original implementation plan (historical)
 
 ---
 
@@ -203,10 +208,10 @@ Do this before the sections so no string is ever hard-coded.
   | Role | Company | Dates | Stack |
   |---|---|---|---|
   | End-of-Studies Intern | Mobiconnect Technologies, Casablanca | Jul 2026 – Aug 2026 | Python, FastAPI, PostgreSQL, pgvector, Docker, ADB, MobSF, n8n, RAG, LLMs, HTML/CSS/JS, Git, GitHub |
-  | End-of-Year Project Intern | Netopia Solutions, Rabat | Jul 2025 – Sep 2025 | Spring Boot, Java, Python, LLMs, FastAPI, PostgreSQL, Next.js, Figma, Azure, Git |
+  | End-of-Year Project Intern | TalentMind, Rabat | Jul 2025 – Sep 2025 | Spring Boot, Java, Python, LLMs, FastAPI, PostgreSQL, Next.js, Figma, Azure, Git |
   | Next.js Developer | Digital Consulting Team, Remote | Oct 2023 – Sep 2024 | Next.js, Figma, Node.js, Supabase, PostgreSQL, MAUI |
 
-- [ ] Descriptions: Mobiconnect (Android security audit automation platform: ADB device control, MobSF static analysis, deterministic risk scoring, HTML/PDF reports, human-reviewed AI/RAG remediation, Docker, n8n), Netopia (TalentMindHub, an AI recruitment SaaS, UI design and development), Digital Consulting Team (Xamarin → MAUI migration, Next.js SaaS apps for clients).
+- [ ] Descriptions: Mobiconnect (Android security audit automation platform: ADB device control, MobSF static analysis, deterministic risk scoring, HTML/PDF reports, human-reviewed AI/RAG remediation, Docker, n8n), TalentMind (TalentMind, an AI recruitment SaaS, UI design and development), Digital Consulting Team (Xamarin → MAUI migration, Next.js SaaS apps for clients).
 - [ ] Localised dates (`Jul 2025` / `juil. 2025`).
 - [ ] Education sub-block under the timeline: Engineering diploma in AI & Data Science, EMSI Rabat (2024–2026); Professional Bachelor in Mobile Applications Engineering, EST Salé (2021–2022); DUT Software Engineering, EST Salé (2019–2021).
 - [ ] Scroll-reveal animation for each card.

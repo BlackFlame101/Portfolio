@@ -1,183 +1,183 @@
 {
-  "meta": {
-    "email": "Benouari94@gmail.com"
-  },
-  "a11y": {
-    "skip": "Aller au contenu",
-    "backToTop": "Retour en haut"
-  },
-  "language": {
-    "label": "Choisir la langue"
-  },
+  "email": "benouaribadreddine@gmail.com",
+  "name": "Badr-Eddine",
+  "surname": "Benouari",
   "nav": {
     "home": "Accueil",
-    "label": "Navigation principale",
-    "menu": "Afficher ou masquer la navigation",
-    "about": "À propos",
-    "expertise": "Expertise",
     "projects": "Projets",
-    "experience": "Parcours",
-    "contact": "Contact"
+    "experience": "Expérience",
+    "skills": "Compétences",
+    "about": "À propos",
+    "contact": "Contact",
+    "menu": "Menu",
+    "lang": "Passer en anglais",
+    "dark": "Mode sombre",
+    "skip": "Aller au contenu"
   },
-  "hero": {
-    "first": "Badr-Eddine",
-    "last": "Benouari",
-    "role": "Étudiant ingénieur en IA et Data Science",
-    "intro": "Je crée des assistants IA, automatise des tâches et développe des applications web. Mes projets vont du support client multilingue aux outils de révision pour étudiants.",
-    "talk": "Me contacter",
-    "cv": "Télécharger mon CV"
-  },
-  "about": {
-    "marquee": "À PROPOS ★ QUI SUIS-JE ★ BADR-EDDINE BENOUARI ★",
-    "title": "À propos de moi",
-    "p1": "Étudiant ingénieur en IA et Data Science, je m’intéresse à la création de systèmes intelligents et utiles. Mes projets associent apprentissage automatique, ingénierie des données et développement logiciel pour transformer des problèmes complexes en outils concrets.",
-    "p2": "Au fil de mes stages et projets personnels, j’ai conçu une solution de recrutement assistée par l’IA, contribué à des applications SaaS et développé Delege, un assistant WhatsApp connecté à une base de connaissances personnalisée.",
-    "location": "Maroc",
-    "languages": "Arabe · Français · Anglais · Amazigh",
-    "cv": "Télécharger mon CV",
-    "photoAlt": "Portrait de Badr-Eddine Benouari",
-    "photoMissing": "PHOTO · TODO(user)"
-  },
-  "expertise": {
-    "title": "Compétences et expertise",
-    "sticker": "CONSTRUIRE AVEC SENS",
-    "items": {
-      "rag": {
-        "title": "Systèmes RAG et LLM",
-        "description": "Assistants appuyés sur des connaissances, la recherche vectorielle et pgvector, avec validation humaine des recommandations générées."
-      },
-      "automation": {
-        "title": "IA et automatisation",
-        "description": "Workflows multi-étapes, pipelines d’automatisation et outils d’audit de sécurité mobile pour simplifier des processus complexes."
-      },
-      "fullstack": {
-        "title": "Applications full-stack",
-        "description": "Produits web modernes reliant des fonctions d’IA à des interfaces, API et services de données fiables."
-      },
-      "ml": {
-        "title": "Machine learning et data",
-        "description": "Apprentissage automatique, deep learning, NLP et analyse de données en Python et avec ses bibliothèques scientifiques."
-      },
-      "backend": {
-        "title": "Backend et bases de données",
-        "description": "API REST, modélisation de données, ETL et bases PostgreSQL, pgvector et MongoDB."
-      },
-      "mlops": {
-        "title": "MLOps et déploiement",
-        "description": "Services conteneurisés, gestion de versions, vérifications automatisées, Linux et workflows de déploiement cloud."
-      }
+  "availability": "Disponible pour un stage PFE de 4 à 6 mois dès février 2027",
+  "role": "Élève ingénieur en IA et science des données",
+  "intro": "Je développe des assistants qui s’appuient sur les documents d’entreprise, des outils de reconstruction 3D à partir de photos et des systèmes d’audit automatisé.",
+  "context": "En dernière année à l’EMSI Rabat, j’ai travaillé dans trois entreprises sur des applications mobiles, un logiciel de recrutement et l’automatisation par l’IA.",
+  "location": "Maroc · Ouvert aux opportunités internationales",
+  "graduation": "Diplôme prévu en août 2027",
+  "explore": "Découvrir mes projets",
+  "cv": "Télécharger mon CV",
+  "photo": "Portrait de Badr-Eddine Benouari",
+  "mail": "M’écrire",
+  "projects": "Projets d’IA à la une",
+  "more": "Autres projets d’ingénierie",
+  "all": "Voir tous les projets",
+  "experience": "Expérience professionnelle",
+  "skills": "Compétences techniques",
+  "used": "En pratique",
+  "about": "Mon parcours",
+  "bio": "J’ai commencé par le génie logiciel et le développement mobile. Après avoir travaillé sur des applications pour des clients, j’ai choisi de me spécialiser en IA et science des données à l’EMSI Rabat.",
+  "bio2": "Je m’intéresse à la façon de vérifier les résultats d’un système. Pour un tuteur, je remonte de l’explication à la page citée. En reconstruction 3D, je compare le rendu à une vue que le modèle n’a jamais vue.",
+  "education": "Formation",
+  "languages": "Langues",
+  "levels": "Arabe et amazigh · Langues maternelles;Anglais · Courant;Français · Intermédiaire avancé",
+  "contact": "Parlons de vos projets en IA",
+  "seek": "Je recherche un stage de fin d’études de 4 à 6 mois en IA appliquée, apprentissage automatique ou science des données à partir de février 2027.",
+  "live": "Démo en ligne",
+  "demo": "Démo Windows",
+  "study": "Étude de cas",
+  "back": "Retour aux projets",
+  "research": "Recherche et évaluation",
+  "contribution": "Ma contribution",
+  "architecture": "Architecture",
+  "decision": "Choix techniques",
+  "result": "Expériences et résultats",
+  "limit": "Limites",
+  "example": "Démonstration",
+  "evidence": "Tableaux de résultats",
+  "notes": "Notes techniques",
+  "jobs": {
+    "mobiconnect": {
+      "date": "Juil. – août 2026 · Casablanca",
+      "role": "Stagiaire en intelligence artificielle et automatisation",
+      "body": "Développement d’une plateforme locale d’audit Android avec ADB pour les appareils et MobSF pour les applications.;Normalisation des constats, calcul déterministe des scores de risque et génération de rapports HTML et PDF.;Ajout de recommandations fondées sur la recherche documentaire et soumises à validation humaine.;Automatisation du traitement avec Docker et n8n."
     },
-    "intro": "Les outils et méthodes que j’utilise dans mes projets et mes stages."
-  },
-  "projects": {
-    "title": "Projets à la une",
-    "intro": "Une sélection de projets logiciels et d’applications de l’IA.",
-    "live": "Découvrir le projet",
-    "openProject": "Ouvrir le projet",
-    "externalLinkNote": "Dépôt GitHub disponible ; démo en ligne actuellement indisponible.",
-    "items": {
-      "delege": {
-        "title": "Delege",
-        "description": "Développé en environ quatre semaines, Delege connecte les entreprises du Maroc et de la région MENA à un agent IA sur WhatsApp pour gérer les conversations clients en continu. La plateforme associe un backend FastAPI et Celery avec Redis, un bridge Node.js basé sur Baileys et un pipeline de recherche Supabase/pgvector. L’agent prend en charge l’arabe, le français, la darija et l’anglais, et peut consulter les données Shopify. Un tableau de bord Next.js adaptatif rassemble la configuration de l’agent, les conversations, la base documentaire, les intégrations et les abonnements. Le projet est encore en développement initial.",
-        "delegeAlt": "Tableau de bord Delege présentant des statistiques de conversations, des échanges récents et le statut de l’agent"
-      },
-      "airwriter": {
-        "title": "AirWriter",
-        "description": "Un canevas d’écriture en l’air dans le navigateur qui transforme les gestes de la main devant la webcam en un trackpad d’écriture fluide et inversé. Un mode souris est aussi disponible. Les images de la caméra restent sur l’appareil. Dessinez, effacez, annulez, rétablissez, choisissez des couleurs, réglez les gestes et exportez l’image avec fond transparent ou caméra.",
-        "airwriterAlt": "Interface AirWriter de dessin par webcam, avec options pour démarrer la caméra ou utiliser la souris"
-      },
-      "socra": {
-        "title": "Socra",
-        "description": "Un tuteur IA socratique destiné aux étudiants universitaires. Ajoutez les PDF et notes de cours, puis progressez vers une idée grâce à des questions guidées plutôt qu’une réponse toute faite. Les réponses citent les documents fournis. Un réglage permet d’utiliser ses clés API Gemini, OpenAI ou Anthropic ; une option Gemini est également incluse par défaut. Projet de fin de cours en systèmes multi-agents à l’EMSI, réalisé avec Yasser Touil et Youssef Hachimi Alaoui.",
-        "socraAlt": "Accueil de Socra avec un buste de Socrate et deux options pour commencer ou essayer un exemple"
-      },
-      "orbit": {
-        "title": "Orbit 3D Vision",
-        "description": "Notre équipe a conçu un outil de reconstruction 3D à partir de photos prises au smartphone. Nous avons comparé le rendu d’une tasse en rotation aux photos et étudié la conversion de nuages de points en voxels.",
-        "orbitAlt": "Orbit AI Studio présente une figurine en 3D reconstruite à partir d’une photo de face"
-      }
+    "talentmind": {
+      "date": "Juil. – sept. 2025 · Rabat",
+      "role": "Stagiaire en génie logiciel",
+      "body": "Conception dans Figma de l’interface d’une plateforme de recrutement assisté par IA.;Développement de l’interface web avec Next.js."
     },
-    "shipping": "D’AUTRES PROJETS SONT EN PRÉPARATION",
-    "source": "Code source",
-    "preview": "Voir la capture"
+    "digital": {
+      "date": "Oct. 2023 – sept. 2024 · À distance",
+      "role": "Développeur Next.js",
+      "body": "Participation à la migration d’une application mobile de Xamarin vers .NET MAUI.;Développement de fonctionnalités web avec Next.js pour les applications SaaS de clients."
+    }
   },
-  "experience": {
-    "title": "Expérience professionnelle",
-    "role": "STAGE / POSTE",
-    "education": "Formation",
-    "items": {
-      "mobiconnect": {
-        "title": "Stage de fin d’études",
-        "company": "Mobiconnect Technologies · Casablanca, Maroc",
-        "dates": "Juil. 2026 — Août 2026",
-        "description": "Conception d’une plateforme locale d’automatisation des audits de sécurité Android : contrôles de terminaux avec ADB, analyse d’APK via MobSF, normalisation des constats, calcul déterministe des risques et rapports HTML/PDF. Intégration de recommandations IA/RAG soumises à validation humaine, déploiement Docker et workflows n8n."
-      },
-      "netopia": {
-        "title": "Stage de projet de fin d’année",
-        "company": "Netopia Solutions · Rabat, Maroc",
-        "dates": "Juil. 2025 — Sept. 2025",
-        "description": "Conception et développement de l’interface de TalentMindHub, une plateforme SaaS de recrutement intégrant des fonctionnalités basées sur l’IA pour digitaliser et améliorer le processus de recrutement."
-      },
-      "digital": {
-        "title": "Développeur Next.js",
-        "company": "Digital Consulting Team · À distance",
-        "dates": "Oct. 2023 — Sept. 2024",
-        "description": "Participation à la migration d’une application Xamarin vers MAUI et au développement d’applications SaaS clientes avec Next.js."
-      }
-    },
-    "educationItems": {
-      "engineering": {
-        "title": "Diplôme d’ingénieur — IA & Data Science",
-        "school": "EMSI · Rabat",
-        "dates": "2024 — 2027"
-      },
-      "bachelor": {
-        "title": "Licence professionnelle — Ingénierie des applications mobiles",
-        "school": "EST · Salé",
-        "dates": "2021 — 2022"
-      },
-      "dut": {
-        "title": "DUT — Génie logiciel",
-        "school": "EST · Salé",
-        "dates": "2019 — 2021"
-      }
-    },
-    "intro": "Mes expériences en développement logiciel et en IA appliquée."
+  "degree": {
+    "engineering": "Diplôme d’ingénieur en IA et science des données",
+    "bachelor": "Licence professionnelle en ingénierie des applications mobiles",
+    "dut": "DUT en génie logiciel"
   },
-  "contact": {
-    "title": "Travaillons ensemble",
-    "subtitle": "Un projet en tête ou une opportunité à discuter ? Contactez-moi par e-mail ou sur LinkedIn.",
-    "marquee": "DIRE BONJOUR ✦ PARTAGER UNE IDÉE ✦ RESTER EN CONTACT ✦",
-    "guestbook": "Livre d’or",
-    "notes": "MESSAGES",
-    "loading": "Chargement des messages…",
-    "guestbookOffline": "Le service de livre d’or partagé est indisponible. Essayez la messagerie privée.",
-    "setupRequired": "Le livre d’or public utilise GitHub Discussions. Configurez Giscus pour activer les commentaires.",
-    "giscusSetup": "La configuration du livre d’or est en attente. Activez Discussions pour ce dépôt public, puis ajoutez les paramètres Giscus dans GitHub Actions.",
-    "giscusLabel": "Livre d’or public via GitHub Discussions",
-    "noNotes": "Pas encore de message. Soyez le premier à écrire.",
-    "connected": "Livre d’or partagé connecté",
-    "tabs": "Options de contact",
-    "leaveNote": "Laisser un mot",
-    "directInbox": "Message privé",
-    "name": "Votre nom",
-    "namePlaceholder": "Votre nom",
-    "note": "Votre message",
-    "notePlaceholder": "Écrivez un petit mot…",
-    "postNote": "Publier",
-    "posting": "Envoi…",
-    "postSuccess": "Votre message a été publié pour tous les visiteurs.",
-    "cooldown": "Veuillez patienter 30 secondes avant d’envoyer un autre message.",
-    "email": "Adresse e-mail",
-    "message": "Message",
-    "messagePlaceholder": "Comment puis-je vous aider ?",
-    "send": "Envoyer le message",
-    "sendSuccess": "Votre message a été envoyé. Merci !",
-    "sendError": "Une erreur est survenue. Veuillez réessayer.",
-    "inboxOffline": "La messagerie privée n’est pas encore configurée. Vous pouvez m’écrire par e-mail.",
-    "emailMe": "M’écrire",
-    "sending": "Envoi du message…",
-    "connect": "Me retrouver sur LinkedIn"
+  "school": {
+    "engineering": "EMSI · École Marocaine des Sciences de l’Ingénieur, Rabat · 2024–2027",
+    "bachelor": "EST Salé · 2021–2022",
+    "dut": "EST Salé · 2019–2021"
   },
-  "theme": "Mode sombre"
+  "skill": {
+    "gen": "IA générative et recherche;RAG, plongements vectoriels, recherche sémantique, systèmes multi-agents, analyse de documents, conception de prompts, évaluation de LLM, API Gemini, OpenAI et Anthropic",
+    "ml": "Apprentissage automatique et profond;Python, PyTorch, scikit-learn, NumPy, pandas, TAL, entraînement et évaluation de modèles",
+    "vision": "Vision par ordinateur et 3D;OpenCV, MediaPipe, classification d’images, Hunyuan3D, Gaussian Splatting, nuages de points et voxels",
+    "data": "Ingénierie des données;SQL, PostgreSQL, pgvector, MongoDB, ETL, Apache Spark, Kafka et traitement distribué",
+    "deploy": "Ingénierie IA et déploiement;FastAPI, Docker, Linux, Redis, Celery, Git, GitHub, Fly.io et n8n",
+    "software": "Génie logiciel;TypeScript, JavaScript, Next.js, React, Node.js, Java, Spring Boot, API REST et Supabase"
+  },
+  "socra": {
+    "category": "IA générative",
+    "tag": "Un tuteur fondé sur les supports de cours",
+    "summary": "Les étudiants importent un cours, progressent par questions guidées et consultent les pages citées. Le même support sert à générer des examens blancs.",
+    "focus": "Import de documents et recherche sémantique;Dialogue socratique, explications et génération d’évaluations",
+    "contribution": "J’ai conçu le traitement des documents, l’interface et les agents de dialogue, d’explication et d’examen. J’ai aussi développé le traitement des examens en arrière-plan et testé les leçons et les citations.",
+    "architecture": "PDF du cours;Découpage par page;Vecteurs dans pgvector;Question et recherche hybride;Tuteur, explicateur ou génération d’examen;Retour avec références",
+    "decision": "J’ai conservé le numéro de page de chaque extrait pour permettre la vérification. La recherche hybride combine proximité sémantique et termes du cours. Le tuteur demande l’étape suivante, l’explicateur approfondit une notion et un processus asynchrone prépare les examens.",
+    "result": "105 tests réussis dans huit suites hors ligne avec des PDF locaux et des appels aux modèles simulés. Ils couvrent le routage (5), l’intention (9), la couverture (19), les leçons (34), la révision (6), les examens (7), les rapports Spark (3) et les QCM (22).",
+    "limit": "Les contrôles de couverture repèrent les preuves manquantes et peuvent déclencher une nouvelle tentative ciblée. Si la recherche omet une page, une réponse plausible peut rester sans fondement. Les tests ne mesurent ni la justesse des citations sur de nouveaux cours ni les progrès des étudiants.",
+    "modes": "Dialogue;Explication;Correction",
+    "captions": "Le tuteur interroge l’étudiant sur les lignes sans correspondance dans un LEFT JOIN. Le volet de droite affiche le plan du cours de MLOps.;L’explicateur s’appuie sur le cours de MLOps pour expliquer les flux, les tâches et les tentatives de Prefect.;Le correcteur relève le paramètre retry_delay_seconds manquant dans la réponse.",
+    "zoom": "Agrandir la capture",
+    "reference": "Vérification de la source · MLOps, chapitre 5.3, page 15",
+    "check": "La correction identifie le paramètre manquant, confirmé par l’extrait du cours. Prefect peut réessayer deux fois en espaçant les tentatives de dix secondes en cas d’erreur passagère. Une colonne absente exige une correction des données.",
+    "tour": "Une question guidée, une explication sur Prefect et la correction d’un exercice."
+  },
+  "orbit": {
+    "category": "Vision par ordinateur",
+    "tag": "De la photo au modèle 3D",
+    "summary": "J’ai exploré deux façons de retrouver la forme d’un objet. Hunyuan3D génère un maillage et le Gaussian Splatting ajuste une scène à plusieurs vues du même objet.",
+    "focus": "Huit photos d’un récipient décoratif;20 images de tasse réservées à l’évaluation",
+    "contribution": "J’ai développé le parcours de capture, les outils de reconstruction et la visionneuse. J’ai comparé les modèles complets et compressés, puis évalué les rendus sur des images réservées.",
+    "architecture": "Photos du smartphone;Masques de l’objet;Poses des caméras;Ajustement des gaussiennes;Modèle compact;Rendu et comparaison",
+    "decision": "J’ai séparé la génération de maillages de l’ajustement des gaussiennes. Pour le récipient, j’ai compressé la scène et comparé les silhouettes. Le maillage interactif provient d’une grille de densité lissée des centres des gaussiennes. Les points et les voxels utilisent les mêmes centres.",
+    "result": "Huit vues d’entraînement ont donné 20 713 gaussiennes. Le modèle compact du récipient atteint une IoU de 0,9735 sur ces mêmes vues. Pour la tasse, j’ai exclu 20 images de l’ajustement et de la détection des tours. L’IoU moyenne passe de 0,9606 à 0,9581 après compression.",
+    "limit": "L’IoU divise l’intersection des masques par leur union. Les poses interpolées et la proximité des images limitent la portée du test. Une silhouette fidèle ne valide ni la profondeur, ni l’épaisseur, ni la géométrie interne.",
+    "modes": "Maillage;Points;Voxels",
+    "rotate": "Faire pivoter le récipient",
+    "photo": "Photo source",
+    "video": "Rotation du récipient reconstruit en cinq secondes",
+    "compare": "Image 25 de la tasse et son rendu dans le laboratoire Orbit",
+    "fallback": "3D interactive indisponible. La rotation est visible plus haut.",
+    "open": "Démo 3D"
+  },
+  "delege": {
+    "category": "IA conversationnelle",
+    "tag": "Un assistant WhatsApp multilingue",
+    "summary": "Délégé répond aux clients en darija, arabe, français et anglais à partir des documents de l’entreprise et des données produits Shopify.",
+    "focus": "Traitement asynchrone des messages;Recherche par entreprise et relais humain",
+    "contribution": "J’ai développé la passerelle WhatsApp, le service FastAPI et le tableau de bord Next.js de gestion des agents, des documents et des conversations. J’ai intégré les produits à la recherche et ajouté la reprise manuelle.",
+    "architecture": "WhatsApp;Passerelle Baileys;FastAPI;Redis et Celery;pgvector et Shopify;Gemini ou conseiller",
+    "decision": "Une file permet à la passerelle de recevoir des messages pendant que le traitement asynchrone recherche le contexte et génère la réponse. Le relais humain permet de traiter directement les exceptions.",
+    "result": "L’exemple reprend une règle de livraison en quatre langues. Comparez la destination et le délai à la source. Les réponses sont illustratives et ne contiennent aucune donnée client.",
+    "limit": "Ce prototype ne dispose pas de mesures publiées de précision ou de latence par langue. La translittération et les questions multilingues nécessitent une évaluation distincte.",
+    "sample": "Exemple de conversation · Prototype",
+    "source": "Règle fictive · Livraison à Rabat en 2 à 3 jours ouvrés.",
+    "languages": "Darija;العربية;FR;EN",
+    "questions": "Salam, wach kayn livraison l Rabat w ch7al katakhod?;هل توصلون إلى الرباط؟ كم يستغرق التوصيل؟;Vous livrez à Rabat en combien de temps ?;How long does delivery to Rabat take?",
+    "answers": "Wa 3alaykom salam! Ah, kanwesslo l Rabat f 2 tal 3 iyam dyal lkhedma.;نعم، نوصل إلى الرباط خلال يومين إلى ثلاثة أيام عمل.;Oui, la livraison à Rabat prend 2 à 3 jours ouvrés.;We deliver to Rabat in 2–3 business days.",
+    "alt": "Modèles et langues de l’agent;Import et indexation de documents;Paramètres de connexion à Shopify",
+    "screens": "Configuration;Base de connaissances;Shopify",
+    "tour": "Configuration d’un agent, import d’un document et accès à l’intégration Shopify."
+  },
+  "waste": {
+    "category": "Classification d’images",
+    "tag": "Le modèle reconnaît-il les déchets en situation réelle ?",
+    "summary": "Un classifieur par webcam distingue carton, verre, métal, papier et plastique. J’ai comparé des réseaux personnalisés et préentraînés sur deux jeux de données.",
+    "contribution": "J’ai développé une chaîne de classification à cinq classes et une démo Windows avec comparaison de modèles, webcam et visualisations Grad-CAM.",
+    "architecture": "TrashNet et RealWaste;Séparation et prétraitement;Entraînement ou adaptation;Validation;Test par jeu de données;Caméra et Grad-CAM",
+    "decision": "J’ai comparé WasteCNN à MobileNetV3 et EfficientNet-B0 préentraînés. Les essais sur le prétraitement et la fonction de perte utilisent la F1 macro de validation pour accorder le même poids à chaque matériau.",
+    "result": "Pour les classes connues, TrashNet fournit 1 668 images d’entraînement, 359 de validation et 357 de test. RealWaste fournit 1 547 images d’adaptation, 618 de validation et 927 de test. Sans adaptation, la F1 macro d’EfficientNet-B0 passe de 0,95 à 0,54 entre les jeux.",
+    "limit": "La démo publique inclut les poids et les tableaux de synthèse. Le dépôt ne contient ni l’historique complet ni les données brutes. Les comparaisons sont consultables, mais tous les entraînements ne sont pas reproductibles.",
+    "table": "F1 macro avant adaptation, arrondie à deux décimales",
+    "model": "Modèle"
+  },
+  "food": {
+    "category": "Ingénierie des données",
+    "tag": "Analyse des commandes par lots et en flux",
+    "summary": "J’ai utilisé Spark et Kafka pour éliminer les doublons, calculer le chiffre d’affaires par ville et suivre les sessions au fil des événements.",
+    "contribution": "J’ai développé les analyses distribuées avec les RDD et Spark SQL, modélisé les liens clients-restaurants et suivi les positions Kafka pendant les traitements en flux.",
+    "architecture": "Commandes;RDD Spark;Déduplication par commande;Jointures Spark SQL;Totaux par ville",
+    "stream": "Événements;Partitions Kafka;Structured Streaming;Filigrane temporel;Lots de sessions",
+    "decision": "Les lots fournissent une référence stable pour les totaux. Les partitions Kafka alimentent séparément le traitement en flux. J’ai comparé une UDF Python à une expression native Spark et examiné le plan de jointure par diffusion.",
+    "result": "L’exécution enregistrée a ramené 15 672 lignes à 15 354 commandes livrées uniques. L’expression native a pris 0,370 s contre 1,266 s pour l’UDF. Le lot 17 a enregistré 225 lignes de sessions.",
+    "limit": "La démo utilisait un délai de deux minutes au lieu des dix minutes configurées. La validation du dernier lot reste incertaine. Les temps proviennent d’une seule exécution locale.",
+    "table": "Sortie Spark SQL · deux villes",
+    "head": "Ville;Commandes;Recettes (MAD)"
+  },
+  "applyr": {
+    "category": "Recherche d’information",
+    "summary": "J’ai développé un outil qui extrait les offres de stage, harmonise les critères, détecte les doublons et classe les résultats pour une vérification humaine.",
+    "result": "Un audit manuel de 58 fiches a relevé 10 résultats inadaptés parmi 30 offres affichées, trois pistes potentiellement manquées et deux doublons écartés. Des outils d’IA cités dans des offres créatives ont causé des faux positifs."
+  },
+  "air": {
+    "category": "Vision dans le navigateur",
+    "summary": "AirWriter suit les gestes de la main et les transpose sur une toile en miroir. Les images restent sur l’appareil.",
+    "video": "Des gestes de la main tracent des lettres de plusieurs couleurs dans AirWriter."
+  },
+  "audit": "Résultats de l’audit",
+  "load": "Chargement…",
+  "note1": "Ce qu’une silhouette ne mesure pas",
+  "note2": "Pourquoi un classifieur perd en précision sur de nouvelles données",
+  "tour": "Voir les captures en vidéo (12 s)"
 }

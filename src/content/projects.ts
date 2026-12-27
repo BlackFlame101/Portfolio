@@ -1,62 +1,62 @@
-export const projects = [
-  {
-    key: 'socra',
-    image: 'images/projects/socra.png',
-    imageAltKey: 'socraAlt',
-    stack: [
-      'Next.js',
-      'Supabase',
-      'pgvector',
-      'Vercel AI SDK',
-      'Gemini',
-      'RAG',
-    ],
+export const projects = {
+  socra: {
+    name: 'Socra',
+    stack: ['RAG', 'pgvector', 'Next.js', 'Gemini', 'Supabase'],
     github: 'https://github.com/BlackFlame101/sucra-full-repo',
-    website: 'https://my-socra-project.vercel.app/',
     live: 'https://my-socra-project.vercel.app/',
   },
-  {
-    key: 'orbit',
-    image: 'images/projects/orbit.png',
-    imageAltKey: 'orbitAlt',
+  orbit: {
+    name: 'Orbit 3D Vision',
     stack: [
       'Hunyuan3D-2mv',
       'PyTorch',
+      'OpenCV',
       'Gaussian Splatting',
       'PyCOLMAP',
-      'OpenCV',
       'Three.js',
-      'FastAPI',
     ],
     github: 'https://github.com/BlackFlame101/Orbit_3D_Vision',
-    website: undefined,
-    live: undefined,
   },
-  {
-    key: 'delege',
-    image: 'images/projects/delege.webp',
-    imageAltKey: 'delegeAlt',
-    stack: [
-      'FastAPI',
-      'Celery',
-      'Redis',
-      'Baileys',
-      'Supabase',
-      'pgvector',
-      'Next.js',
-      'Gemini',
-    ],
+  delege: {
+    name: 'Délégé',
+    stack: ['FastAPI', 'Celery', 'Redis', 'pgvector', 'Gemini'],
     github: 'https://github.com/BlackFlame101/D-l-g-_Agentic',
-    website: undefined,
-    live: undefined,
   },
-  {
-    key: 'airwriter',
-    image: 'images/projects/airwriter.webp',
-    imageAltKey: 'airwriterAlt',
-    stack: ['JavaScript', 'Vite', 'MediaPipe Tasks Vision', 'Canvas 2D'],
+  waste: {
+    name: 'WasteSorter AI',
+    stack: ['PyTorch', 'MobileNetV3', 'EfficientNet', 'Grad-CAM'],
+    github: 'https://github.com/BlackFlame101/WasteSorter-AI',
+    live: 'https://github.com/BlackFlame101/WasteSorter-AI/tree/demo',
+  },
+  food: {
+    name: 'FastFood Big Data',
+    stack: ['Kafka', 'Spark SQL', 'Structured Streaming'],
+  },
+  applyr: { name: 'Applyr', stack: ['Python', 'JavaScript', 'OCR', 'LLMs'] },
+  air: {
+    name: 'AirWriter',
+    stack: ['MediaPipe', 'JavaScript', 'Canvas 2D'],
     github: 'https://github.com/BlackFlame101/AirWriter',
-    website: 'https://blackflame101.github.io/AirWriter/',
     live: 'https://blackflame101.github.io/AirWriter/',
   },
-] as const
+} as const
+export type Project = keyof typeof projects
+export const featured = ['socra', 'orbit', 'delege'] as const
+export const additional = ['waste', 'food', 'applyr', 'air'] as const
+export const routes = {
+  socra: 'socra',
+  orbit: 'orbit-3d',
+  delege: 'delege',
+  waste: 'wastesorter',
+  food: 'fastfood-bigdata',
+} as const
+export type Study = keyof typeof routes
+export const studyIds = Object.keys(routes) as Study[]
+export const route = (id: Study) => '#/projects/' + routes[id]
+export const wasteEvidence =
+  'https://github.com/BlackFlame101/WasteSorter-AI/blob/demo/app/demo-tables.json'
+export const socraScreens = [
+  'media/socra65.png',
+  'media/socra71.png',
+  'media/socra77.png',
+]

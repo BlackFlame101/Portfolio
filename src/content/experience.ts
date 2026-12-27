@@ -1,11 +1,14 @@
 export const experience = [
-  { key: 'mobiconnect', stack: ['Python', 'FastAPI', 'PostgreSQL', 'pgvector', 'Docker', 'ADB', 'MobSF', 'n8n', 'RAG', 'LLMs', 'HTML/CSS/JS', 'Git', 'GitHub'] },
-  { key: 'netopia', stack: ['Spring Boot', 'Java', 'Python', 'LLMs', 'FastAPI', 'PostgreSQL', 'Next.js', 'Figma', 'Azure', 'Git'] },
-  { key: 'digital', stack: ['Next.js', 'Figma', 'Node.js', 'Supabase', 'PostgreSQL', 'MAUI'] },
+  {
+    id: 'mobiconnect',
+    company: 'Mobiconnect Technologies',
+    stack: ['Python', 'FastAPI', 'PostgreSQL', 'Docker', 'RAG', 'n8n'],
+  },
+  { id: 'talentmind', company: 'TalentMind', stack: ['Next.js', 'Figma'] },
+  {
+    id: 'digital',
+    company: 'Digital Consulting Team',
+    stack: ['Next.js', 'Xamarin', '.NET MAUI'],
+  },
 ] as const
-
-export const education = [
-  { key: 'engineering' },
-  { key: 'bachelor' },
-  { key: 'dut' },
-] as const
+export const education = ['engineering', 'bachelor', 'dut'] as const

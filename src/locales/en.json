@@ -1,183 +1,183 @@
 {
-  "meta": {
-    "email": "Benouari94@gmail.com"
-  },
-  "a11y": {
-    "skip": "Skip to content",
-    "backToTop": "Back to top"
-  },
-  "language": {
-    "label": "Choose language"
-  },
+  "email": "benouaribadreddine@gmail.com",
+  "name": "Badr-Eddine",
+  "surname": "Benouari",
   "nav": {
     "home": "Home",
-    "label": "Main navigation",
-    "menu": "Toggle navigation",
-    "about": "About",
-    "expertise": "Expertise",
     "projects": "Projects",
     "experience": "Experience",
-    "contact": "Contact"
+    "skills": "Skills",
+    "about": "About",
+    "contact": "Contact",
+    "menu": "Menu",
+    "lang": "Switch to French",
+    "dark": "Dark mode",
+    "skip": "Skip to content"
   },
-  "hero": {
-    "first": "Badr-Eddine",
-    "last": "Benouari",
-    "role": "AI & Data Science Engineering Student",
-    "intro": "I build AI assistants, automate workflows and develop web applications. My projects range from multilingual customer support to tools that help students study.",
-    "talk": "Get in Touch",
-    "cv": "Download CV"
-  },
-  "about": {
-    "marquee": "ABOUT ME ★ WHO I AM ★ BADR-EDDINE BENOUARI ★",
-    "title": "About Me",
-    "p1": "I am an AI and Data Science engineering student drawn to building useful, intelligent systems. My work brings together machine learning, data engineering, and software development to turn complex problems into practical tools.",
-    "p2": "Across my internships and personal work, I have designed AI assisted recruitment software, contributed to SaaS applications, and built Delege, a WhatsApp connected assistant grounded in a custom knowledge base.",
-    "location": "Morocco",
-    "languages": "Arabic · French · English · Amazigh",
-    "cv": "Download my CV",
-    "photoAlt": "Portrait of Badr-Eddine Benouari",
-    "photoMissing": "PHOTO · TODO(user)"
-  },
-  "expertise": {
-    "title": "Skills & Expertise",
-    "sticker": "BUILDING WITH PURPOSE",
-    "items": {
-      "rag": {
-        "title": "RAG & LLM Systems",
-        "description": "Knowledge grounded assistants using retrieval, embeddings, and pgvector, with human review for generated recommendations."
-      },
-      "automation": {
-        "title": "AI & Automation",
-        "description": "Multi step workflows, automation pipelines, and mobile security audit tools built to make complex processes easier to run."
-      },
-      "fullstack": {
-        "title": "Full-Stack Applications",
-        "description": "Modern web products that connect AI capabilities with reliable interfaces, APIs, and data services."
-      },
-      "ml": {
-        "title": "Machine Learning & Data",
-        "description": "Python based machine learning, deep learning, NLP, and analysis with the core scientific Python stack."
-      },
-      "backend": {
-        "title": "Backend & Databases",
-        "description": "REST APIs, data modelling, ETL, and database work across PostgreSQL, pgvector, and MongoDB."
-      },
-      "mlops": {
-        "title": "MLOps & Deployment",
-        "description": "Containerized services, version control, automated checks, Linux, and cloud deployment workflows."
-      }
+  "availability": "Available for a 4–6 month internship from February 2027",
+  "role": "AI & Data Science Engineering Student",
+  "intro": "I build AI systems that answer questions from company documents, reconstruct 3D objects from photos and automate security audits.",
+  "context": "I’m in my final year at EMSI Rabat. Across three companies, I’ve worked on mobile apps, recruitment software and AI-assisted automation.",
+  "location": "Morocco · Open to international opportunities",
+  "graduation": "Expected graduation in August 2027",
+  "explore": "Explore my projects",
+  "cv": "Download CV",
+  "photo": "Portrait of Badr-Eddine Benouari",
+  "mail": "Email me",
+  "projects": "Selected AI projects",
+  "more": "More engineering projects",
+  "all": "View all projects",
+  "experience": "Professional experience",
+  "skills": "Technical expertise",
+  "used": "Used in",
+  "about": "About me",
+  "bio": "I started in software engineering and mobile development. Building client applications led me to study AI and data science at EMSI Rabat.",
+  "bio2": "I’m especially interested in how a system decides what evidence to trust. In a tutor, that means tracing an explanation back to a page. In 3D reconstruction, it means testing a view the model hasn’t seen.",
+  "education": "Education",
+  "languages": "Languages",
+  "levels": "Arabic and Amazigh · Native;English · Fluent;French · Upper intermediate",
+  "contact": "Let’s talk about AI engineering opportunities",
+  "seek": "I’m looking for a 4–6 month final-year internship in applied AI, machine learning or data science starting in February 2027.",
+  "live": "Live demo",
+  "demo": "Windows demo",
+  "study": "Case study",
+  "back": "Back to projects",
+  "research": "Research & evaluation",
+  "contribution": "My contribution",
+  "architecture": "Architecture",
+  "decision": "Technical decisions",
+  "result": "Experiments & results",
+  "limit": "Limitations",
+  "example": "Demonstration",
+  "evidence": "Experiment tables",
+  "notes": "Engineering notes",
+  "jobs": {
+    "mobiconnect": {
+      "date": "Jul – Aug 2026 · Casablanca",
+      "role": "AI & Automation Engineering Intern",
+      "body": "Built a local Android audit platform with ADB device checks and MobSF app analysis.;Normalized findings, calculated deterministic risk scores and generated HTML and PDF reports.;Added retrieval-based remediation suggestions for human review.;Automated the workflow with Docker and n8n."
     },
-    "intro": "The tools and techniques I use in my projects and internships."
-  },
-  "projects": {
-    "title": "Featured Projects",
-    "intro": "A selection of software and applied AI work.",
-    "live": "Try it live",
-    "openProject": "Open project",
-    "externalLinkNote": "GitHub repository available; live demo currently offline.",
-    "items": {
-      "delege": {
-        "title": "Delege",
-        "description": "Built in roughly four weeks, Delege connects Moroccan and MENA businesses to a WhatsApp AI agent for around the clock customer conversations. Its stack combines a FastAPI and Celery backend with Redis, a Node.js Baileys bridge, and a Supabase/pgvector retrieval pipeline. The agent supports Arabic, French, Darija, and English; it can also use Shopify data. A responsive Next.js dashboard includes agent configuration, conversations, knowledge files, integrations, and subscription tools. Early development.",
-        "delegeAlt": "Delege dashboard showing conversation metrics, recent chats, and agent status"
-      },
-      "airwriter": {
-        "title": "AirWriter",
-        "description": "A browser based air writing canvas that turns webcam hand gestures into a smooth, mirrored writing trackpad, with mouse mode as an alternative. Camera frames stay on the device. Draw, erase, undo, redo, choose colors, tune the gesture controls, and export images with a transparent or camera background.",
-        "airwriterAlt": "AirWriter webcam drawing interface with the camera start and mouse mode options"
-      },
-      "socra": {
-        "title": "Socra",
-        "description": "A Socratic AI tutor for university students. Add course PDFs and notes, then work toward an insight through guided questions rather than receiving a direct answer. Responses cite the supplied course material. A bring your own API key setting supports Gemini, OpenAI, and Anthropic; the app also includes a default Gemini option. Built as a Multi-Agent Systems course capstone at EMSI with Yasser Touil and Youssef Hachimi Alaoui.",
-        "socraAlt": "Socra homepage with a bust of Socrates and options to start learning or try an example"
-      },
-      "orbit": {
-        "title": "Orbit 3D Vision",
-        "description": "Our team built a tool that reconstructs 3D objects from smartphone photos. We compared rendered views with photographs of a rotating mug and explored how point clouds translate into voxels.",
-        "orbitAlt": "Orbit AI Studio showing a 3D figurine reconstructed from a front photo"
-      }
+    "talentmind": {
+      "date": "Jul – Sep 2025 · Rabat",
+      "role": "Software Engineering Intern",
+      "body": "Designed the interface for an AI-assisted recruitment platform in Figma.;Implemented the web interface in Next.js."
     },
-    "shipping": "MORE PROJECTS IN THE WORKS",
-    "source": "Source Code",
-    "preview": "View screenshot"
+    "digital": {
+      "date": "Oct 2023 – Sep 2024 · Remote",
+      "role": "Next.js Developer",
+      "body": "Helped migrate a mobile application from Xamarin to .NET MAUI.;Developed frontend features for client SaaS applications using Next.js."
+    }
   },
-  "experience": {
-    "title": "Work Experience",
-    "role": "INTERNSHIP / ROLE",
-    "education": "Education",
-    "items": {
-      "mobiconnect": {
-        "title": "End-of-Studies Intern",
-        "company": "Mobiconnect Technologies · Casablanca, Morocco",
-        "dates": "Jul 2026 — Aug 2026",
-        "description": "Built a local Android security audit automation platform combining ADB device checks, MobSF APK analysis, normalized findings, deterministic risk scoring, HTML/PDF reports, and human reviewed AI/RAG remediation. The solution included Docker deployment and n8n workflows."
-      },
-      "netopia": {
-        "title": "End-of-Year Project Intern",
-        "company": "Netopia Solutions · Rabat, Morocco",
-        "dates": "Jul 2025 — Sep 2025",
-        "description": "Designed and developed the interface for TalentMindHub, an AI enabled SaaS recruitment platform intended to digitize and improve the recruitment process."
-      },
-      "digital": {
-        "title": "Next.js Developer",
-        "company": "Digital Consulting Team · Remote",
-        "dates": "Oct 2023 — Sep 2024",
-        "description": "Contributed to a Xamarin to MAUI application migration and to the development of client SaaS applications using Next.js."
-      }
-    },
-    "educationItems": {
-      "engineering": {
-        "title": "Engineering Diploma — AI & Data Science",
-        "school": "EMSI · Rabat",
-        "dates": "2024 — 2027"
-      },
-      "bachelor": {
-        "title": "Professional Bachelor — Mobile Applications Engineering",
-        "school": "EST · Salé",
-        "dates": "2021 — 2022"
-      },
-      "dut": {
-        "title": "DUT — Software Engineering",
-        "school": "EST · Salé",
-        "dates": "2019 — 2021"
-      }
-    },
-    "intro": "My roles in software development and applied AI."
+  "degree": {
+    "engineering": "Engineering degree in AI & Data Science",
+    "bachelor": "Professional bachelor’s degree in mobile application engineering",
+    "dut": "University diploma of technology in software engineering"
   },
-  "contact": {
-    "title": "Let’s Work Together",
-    "subtitle": "Have a project in mind or an opportunity to discuss? Get in touch by email or on LinkedIn.",
-    "marquee": "SAY HELLO ✦ SHARE AN IDEA ✦ LET'S CONNECT ✦",
-    "guestbook": "Guestbook",
-    "notes": "NOTES",
-    "loading": "Loading notes…",
-    "guestbookOffline": "The shared guestbook service is unavailable. Please try the Direct Inbox.",
-    "setupRequired": "The public guestbook uses GitHub Discussions. Configure Giscus to enable comments.",
-    "giscusSetup": "Guestbook setup is pending. Enable Discussions for this public repository, then add the Giscus configuration values to GitHub Actions.",
-    "giscusLabel": "Public GitHub Discussions guestbook",
-    "noNotes": "No notes yet. You can leave the first one.",
-    "connected": "Shared guestbook connected",
-    "tabs": "Contact options",
-    "leaveNote": "Leave a note",
-    "directInbox": "Direct inbox",
-    "name": "Your name",
-    "namePlaceholder": "Your name",
-    "note": "Your note",
-    "notePlaceholder": "Write a short note…",
-    "postNote": "Post note",
-    "posting": "Posting…",
-    "postSuccess": "Your note was posted for everyone to see.",
-    "cooldown": "Please wait 30 seconds before posting another note.",
-    "email": "Email address",
-    "message": "Message",
-    "messagePlaceholder": "How can I help?",
-    "send": "Send message",
-    "sending": "Sending…",
-    "sendSuccess": "Your message has been sent. Thank you!",
-    "sendError": "Something went wrong. Please try again.",
-    "inboxOffline": "Direct inbox setup is pending. Please email me directly.",
-    "emailMe": "Email me",
-    "connect": "Connect with me"
+  "school": {
+    "engineering": "EMSI · École Marocaine des Sciences de l’Ingénieur, Rabat · 2024–2027",
+    "bachelor": "EST Salé · 2021–2022",
+    "dut": "EST Salé · 2019–2021"
   },
-  "theme": "Dark mode"
+  "skill": {
+    "gen": "Generative AI & retrieval;RAG, embeddings, semantic search, multi-agent workflows, document parsing, prompt design, LLM evaluation, Gemini, OpenAI and Anthropic APIs",
+    "ml": "Machine learning & deep learning;Python, PyTorch, scikit-learn, NumPy, pandas, NLP, model training and evaluation",
+    "vision": "Computer vision & 3D;OpenCV, MediaPipe, image classification, Hunyuan3D, Gaussian Splatting, point clouds and voxels",
+    "data": "Data engineering;SQL, PostgreSQL, pgvector, MongoDB, ETL, Apache Spark, Kafka and distributed processing",
+    "deploy": "AI engineering & deployment;FastAPI, Docker, Linux, Redis, Celery, Git, GitHub, Fly.io and n8n",
+    "software": "Software engineering;TypeScript, JavaScript, Next.js, React, Node.js, Java, Spring Boot, REST APIs and Supabase"
+  },
+  "socra": {
+    "category": "Generative AI",
+    "tag": "A tutor grounded in course documents",
+    "summary": "Students upload a course PDF, work through guided questions and check the pages behind each explanation. The same material feeds practice exams.",
+    "focus": "Document ingestion and semantic retrieval;Socratic dialogue, explanations and assessment generation",
+    "contribution": "I built the document pipeline, the tutoring interface and the agents that handle dialogue, explanations and exams. I also implemented background exam processing and tested the lesson and citation logic.",
+    "architecture": "Course PDFs;Parse and split by page;Embeddings in pgvector;Question and hybrid retrieval;Tutor, explainer or exam worker;Feedback with references",
+    "decision": "I kept the page number with each passage so a student can inspect the source. Hybrid retrieval combines semantic matches with course terms. The tutor asks for the next step, the explainer develops a topic and the exam worker prepares questions asynchronously.",
+    "result": "105 tests passed across eight offline suites with local course PDFs and simulated model calls. The suites cover model routing (5), intent (9), coverage (19), lessons (34), review (6), exams (7), Spark reports (3) and multiple-choice questions (22).",
+    "limit": "Coverage checks flag missing evidence and can trigger a targeted retry. If retrieval misses a relevant page, a plausible answer can still lack support. The tests check software behavior, not citation accuracy on unseen courses or student learning outcomes.",
+    "modes": "Dialogue;Explanation;Feedback",
+    "captions": "The tutor asks what happens to unmatched rows in a LEFT JOIN. The sidebar shows the MLOps course outline.;The explainer uses the course’s MLOps material to describe Prefect flows, tasks and retries.;The grader identifies the missing retry_delay_seconds parameter in a student’s answer.",
+    "zoom": "Open full screenshot",
+    "reference": "Source check · MLOps, chapter 5.3, page 15",
+    "check": "The exercise feedback names the missing parameter. The course example confirms it. Prefect can retry a transient failure twice, waiting ten seconds between attempts. A missing column needs a data correction instead.",
+    "tour": "A guided question, a Prefect explanation and feedback on a practice answer."
+  },
+  "orbit": {
+    "category": "Computer vision",
+    "tag": "From smartphone photos to 3D objects",
+    "summary": "I explored two ways to recover shape from photos. Hunyuan3D generates a mesh, while Gaussian Splatting fits a scene to several views of the same object.",
+    "focus": "Eight photos of a decorative vessel;20 held-out mug frames for evaluation",
+    "contribution": "I built the capture workflow, reconstruction tools and interactive viewer. I compared full and compressed representations and evaluated the renderings against withheld frames.",
+    "architecture": "Smartphone views;Foreground masks;Camera poses;Gaussian fitting;Compact model;Render and compare",
+    "decision": "I kept the generative mesh and fitted Gaussian pipelines separate. For the vessel, I compressed the fitted scene and compared silhouettes. The interactive mesh below comes from a smoothed density grid of the Gaussian centers. The point and voxel views use those same centers.",
+    "result": "Eight training views produced 20,713 Gaussians. The compact vessel scored 0.9735 silhouette IoU on those same views. In a separate mug experiment, I excluded 20 frames from fitting and turn detection. Mean silhouette IoU was 0.9606 for the full model and 0.9581 after compression.",
+    "limit": "IoU divides the overlap of two masks by their union. Interpolated camera poses and nearby video frames make this a limited view test. A matching outline cannot establish depth, wall thickness or internal geometry.",
+    "modes": "Mesh;Points;Voxels",
+    "rotate": "Rotate the vessel",
+    "photo": "Source photo",
+    "video": "Five-second rotation of the reconstructed vessel",
+    "compare": "Mug frame 25 beside its rendering in Orbit’s Research Lab",
+    "fallback": "Interactive 3D unavailable. Watch the rotation above.",
+    "open": "Interactive 3D"
+  },
+  "delege": {
+    "category": "Conversational AI",
+    "tag": "A multilingual WhatsApp assistant",
+    "summary": "Délégé answers customer questions in Darija, Arabic, French and English using a business’s documents and Shopify product data.",
+    "focus": "Asynchronous message processing;Company-specific retrieval and human handoff",
+    "contribution": "I built the WhatsApp bridge, the FastAPI service and the Next.js dashboard for managing agents, documents and conversations. I connected the retrieval pipeline to product data and added manual takeover.",
+    "architecture": "WhatsApp;Baileys bridge;FastAPI;Redis and Celery;pgvector and Shopify;Gemini or human agent",
+    "decision": "A queue lets the bridge receive messages while a worker retrieves business context and generates a reply. Keeping a human takeover option lets the business handle exceptions directly.",
+    "result": "The example below tests one delivery policy in four languages. Compare the destination and time window with the source. The replies are illustrative, with no live customer data.",
+    "limit": "This prototype has no published per-language accuracy or latency benchmark. Transliteration and mixed-language questions still need separate evaluation.",
+    "sample": "Illustrative conversation · Prototype",
+    "source": "Sample policy · Rabat deliveries take 2–3 business days.",
+    "languages": "Darija;العربية;FR;EN",
+    "questions": "Salam, wach kayn livraison l Rabat w ch7al katakhod?;هل توصلون إلى الرباط؟ كم يستغرق التوصيل؟;Vous livrez à Rabat en combien de temps ?;How long does delivery to Rabat take?",
+    "answers": "Wa 3alaykom salam! Ah, kanwesslo l Rabat f 2 tal 3 iyam dyal lkhedma.;نعم، نوصل إلى الرباط خلال يومين إلى ثلاثة أيام عمل.;Oui, la livraison à Rabat prend 2 à 3 jours ouvrés.;We deliver to Rabat in 2–3 business days.",
+    "alt": "Agent templates and language options;Document upload and indexing status;Shopify store connection settings",
+    "screens": "Agent setup;Knowledge base;Shopify",
+    "tour": "Configure an agent, upload a knowledge document and open the Shopify integration."
+  },
+  "waste": {
+    "category": "Image classification",
+    "tag": "Can a classifier handle real waste?",
+    "summary": "A webcam classifier distinguishes cardboard, glass, metal, paper and plastic. I compared custom and pretrained networks across two datasets.",
+    "contribution": "I built a five-class classification workflow and a Windows demo with model comparison, camera capture and Grad-CAM visualizations.",
+    "architecture": "TrashNet and RealWaste;Split and preprocess;Train or adapt;Validation;Test by dataset;Camera and Grad-CAM",
+    "decision": "I compared WasteCNN with pretrained MobileNetV3 and EfficientNet-B0. Separate preprocessing and loss experiments used validation macro F1, giving each material equal weight.",
+    "result": "TrashNet supplied 1,668 training, 359 validation and 357 test images. RealWaste supplied 1,547 adaptation, 618 validation and 927 test images for the known classes. In the original condition, EfficientNet-B0 fell from 0.95 to 0.54 macro F1 across datasets.",
+    "limit": "The public demo includes weights and summary tables. The full training history and raw datasets are unavailable in the repository, so the table supports comparisons but cannot reproduce every training run.",
+    "table": "Macro F1 before adaptation, rounded to two decimals",
+    "model": "Model"
+  },
+  "food": {
+    "category": "Data engineering",
+    "tag": "Batch and streaming order analytics",
+    "summary": "I used Spark and Kafka to reconcile duplicate orders, calculate revenue by city and track customer sessions as events arrived.",
+    "contribution": "I implemented distributed order analysis with RDDs and Spark SQL, modeled customer–restaurant links and monitored Kafka offsets during streaming runs.",
+    "architecture": "Order records;Spark RDDs;Deduplicate by order;Spark SQL joins;City totals",
+    "stream": "Order events;Kafka partitions;Structured Streaming;Event-time watermark;Session batches",
+    "decision": "Batch processing gives a stable baseline for totals. Kafka partitions feed the streaming job independently. I compared a Python UDF with a native Spark expression and inspected the broadcast join plan.",
+    "result": "The saved run reduced 15,672 delivered rows to 15,354 unique orders. The native expression took 0.370 s versus 1.266 s for the UDF in this run. Batch 17 logged 225 session rows.",
+    "limit": "The demo used a two-minute watermark instead of the configured ten minutes. The last batch commit was not verified. Timings describe a single local run.",
+    "table": "Spark SQL output · two cities",
+    "head": "City;Orders;Revenue (MAD)"
+  },
+  "applyr": {
+    "category": "Information retrieval",
+    "summary": "I built a pipeline to extract internship listings, normalize requirements, detect duplicates and rank matches for human review.",
+    "result": "A manual audit of 58 records found 10 unsuitable results among 30 surfaced listings, three possible misses and two suppressed duplicates. AI design tools in creative jobs caused false positives."
+  },
+  "air": {
+    "category": "Browser vision",
+    "summary": "AirWriter tracks hand gestures and maps them to a mirrored drawing canvas. Camera frames stay on the device.",
+    "video": "Hand gestures draw letters in different colors in AirWriter."
+  },
+  "audit": "Review findings",
+  "load": "Loading…",
+  "note1": "What a silhouette can’t measure",
+  "note2": "Why a classifier can lose accuracy on new data",
+  "tour": "Watch a 12-second screenshot tour"
 }
