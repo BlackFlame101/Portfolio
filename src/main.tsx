@@ -234,12 +234,10 @@ function App() {
                     )}
                     <a
                       className={project.live ? 'button' : 'button primary'}
-                      href={project.github ?? assetUrl(project.image)}
+                      href={project.github}
                     >
-                      <Icon name={project.github ? 'GitHub' : 'external'} />
-                      {t(
-                        project.github ? 'projects.source' : 'projects.preview',
-                      )}
+                      <Icon name="GitHub" />
+                      {t('projects.source')}
                     </a>
                   </div>
                 </article>
