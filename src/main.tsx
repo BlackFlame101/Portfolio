@@ -285,7 +285,22 @@ function Demo({ id }: { id: 'socra' | 'delege' }) {
             </button>
           ))}
       </div>
-      {socra ? (
+      {socra && i === socraScreens.length ? (
+        <a
+          className="site-preview"
+          href={assetUrl('images/projects/socra.png')}
+          target="_blank"
+          rel="noreferrer"
+        >
+          <img
+            src={assetUrl('images/projects/socra.png')}
+            width="1692"
+            height="941"
+            alt={t('socra.homeAlt')}
+          />
+          {t('socra.zoom')} ↗
+        </a>
+      ) : socra ? (
         <div className="dialogue" aria-live="polite">
           <small>{t('socra.guide')}</small>
           <b>{part('prompts')}</b>
