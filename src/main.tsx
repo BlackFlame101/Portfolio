@@ -7,7 +7,7 @@ import '@fontsource-variable/geist'
 import '@fontsource-variable/jetbrains-mono'
 import './index.css'
 import { assetUrl } from './lib/assetUrl'
-import { tools } from './content/expertise'
+import { expertise, tools } from './content/expertise'
 import { education, experience } from './content/experience'
 import {
   projects,
@@ -136,7 +136,7 @@ function Header() {
           <Icon name="menu" />
         </button>
         <nav id="links" className={open ? 'open' : ''}>
-          {['projects', 'about', 'notes', 'contact'].map((k) => (
+          {['projects', 'skills', 'about', 'notes', 'contact'].map((k) => (
             <a href={'#' + k} key={k} onClick={() => setOpen(false)}>
               {t('nav.' + k)}
             </a>
@@ -420,6 +420,33 @@ function More() {
     </section>
   )
 }
+function Skills() {
+  const { t } = useTranslation()
+  return (
+    <section
+      id="skills"
+      className="wrap section"
+      aria-labelledby="skills-title"
+    >
+      <h2 id="skills-title">{t('skills')}</h2>
+      <div className="skill-list">
+        {expertise.map(({ key, refs }) => (
+          <article key={key}>
+            <h3>{t('skill.' + key).split(';')[0]}</h3>
+            <p>{tools[key].join(' · ')}</p>
+            <div>
+              {refs.map((id) => (
+                <a key={id} href={'#' + id}>
+                  {id === 'mobiconnect' ? 'Mobiconnect' : projects[id].name} ↗
+                </a>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}
 function Work() {
   const { t } = useTranslation()
   return (
@@ -469,16 +496,6 @@ function About() {
             ))}
           </aside>
         </div>
-        <details id="skills">
-          <summary className="row">
-            <b>{t('skills')}</b>
-          </summary>
-          {Object.entries(tools).map(([key, list]) => (
-            <p key={key}>
-              <b>{t('skill.' + key).split(';')[0]}</b> · {list.join(', ')}
-            </p>
-          ))}
-        </details>
         <details>
           <summary className="row">
             <b>{t('languages')}</b>
@@ -720,6 +737,7 @@ function App() {
             <Hero />
             <Feature />
             <More />
+            <Skills />
             <Work />
             <About />
           </>

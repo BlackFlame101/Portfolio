@@ -966,3 +966,42 @@ figcaption {
     padding: 7px;
   }
 }
+.skill-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px 6%;
+}
+.skill-list h3 {
+  font-size: 25px;
+  letter-spacing: -0.025em;
+}
+.skill-list p {
+  margin: 9px 0 6px;
+  color: var(--ink);
+  font-size: 16px;
+}
+.skill-list article div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: 14px;
+  font-weight: 550;
+}
+@media (max-width: 760px) {
+  .skill-list {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+}
+@media (min-width: 761px) and (max-width: 920px) {
+  nav {
+    gap: 12px;
+    font-size: 14px;
+  }
+  .bar {
+    gap: 10px;
+  }
+  .brand {
+    font-size: 20px;
+  }
+}
