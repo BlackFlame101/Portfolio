@@ -20,58 +20,57 @@
     "contact": "Contact"
   },
   "hero": {
-    "year": "✦ 2026",
-    "open": "DISPONIBLE",
-    "hello": "BONJOUR — BIENVENUE SUR MON PORTFOLIO",
-    "role": "INGÉNIEUR IA & DATA SCIENCE",
-    "projects": "Voir mes projets",
+    "first": "Badr-Eddine",
+    "last": "Benouari",
+    "role": "Étudiant ingénieur en IA et Data Science",
+    "intro": "Je crée des assistants IA, automatise des tâches et développe des applications web. Mes projets vont du support client multilingue aux outils de révision pour étudiants.",
     "talk": "Me contacter",
-    "cv": "Curriculum vitæ",
-    "scroll": "DÉFILER POUR EXPLORER"
+    "cv": "Télécharger mon CV"
   },
   "about": {
     "marquee": "À PROPOS ★ QUI SUIS-JE ★ BADR-EDDINE BENOUARI ★",
-    "title": "QUELQUES MOTS SUR MOI",
+    "title": "À propos de moi",
     "p1": "Étudiant ingénieur en IA et Data Science, je m’intéresse à la création de systèmes intelligents et utiles. Mes projets associent apprentissage automatique, ingénierie des données et développement logiciel pour transformer des problèmes complexes en outils concrets.",
     "p2": "Au fil de mes stages et projets personnels, j’ai conçu une solution de recrutement assistée par l’IA, contribué à des applications SaaS et développé Delege, un assistant WhatsApp connecté à une base de connaissances personnalisée.",
     "location": "Maroc",
     "languages": "Arabe · Français · Anglais · Amazigh",
     "cv": "Télécharger mon CV",
-    "photoAlt": "Illustration originale avec mes initiales, en attendant une photo personnelle",
+    "photoAlt": "Portrait de Badr-Eddine Benouari",
     "photoMissing": "PHOTO · TODO(user)"
   },
   "expertise": {
-    "title": "MES OUTILS ET COMPÉTENCES",
+    "title": "Compétences et expertise",
     "sticker": "CONSTRUIRE AVEC SENS",
     "items": {
       "rag": {
-        "title": "SYSTÈMES RAG & LLM",
+        "title": "Systèmes RAG et LLM",
         "description": "Assistants appuyés sur des connaissances, la recherche vectorielle et pgvector, avec validation humaine des recommandations générées."
       },
       "automation": {
-        "title": "WORKFLOWS IA & AUTOMATISATION",
+        "title": "IA et automatisation",
         "description": "Workflows multi-étapes, pipelines d’automatisation et outils d’audit de sécurité mobile pour simplifier des processus complexes."
       },
       "fullstack": {
-        "title": "APPLICATIONS IA FULL-STACK",
+        "title": "Applications full-stack",
         "description": "Produits web modernes reliant des fonctions d’IA à des interfaces, API et services de données fiables."
       },
       "ml": {
-        "title": "MACHINE LEARNING & DATA",
+        "title": "Machine learning et data",
         "description": "Apprentissage automatique, deep learning, NLP et analyse de données en Python et avec ses bibliothèques scientifiques."
       },
       "backend": {
-        "title": "BACKEND & INGÉNIERIE DES DONNÉES",
+        "title": "Backend et bases de données",
         "description": "API REST, modélisation de données, ETL et bases PostgreSQL, pgvector et MongoDB."
       },
       "mlops": {
-        "title": "MLOPS & DÉPLOIEMENT",
+        "title": "MLOps et déploiement",
         "description": "Services conteneurisés, gestion de versions, vérifications automatisées, Linux et workflows de déploiement cloud."
       }
-    }
+    },
+    "intro": "Les outils et méthodes que j’utilise dans mes projets et mes stages."
   },
   "projects": {
-    "title": "PROJETS SÉLECTIONNÉS",
+    "title": "Projets à la une",
     "intro": "Une sélection de projets logiciels et d’applications de l’IA.",
     "live": "Découvrir le projet",
     "openProject": "Ouvrir le projet",
@@ -91,14 +90,21 @@
         "title": "Socra",
         "description": "Un tuteur IA socratique destiné aux étudiants universitaires. Ajoutez les PDF et notes de cours, puis progressez vers une idée grâce à des questions guidées plutôt qu’une réponse toute faite. Les réponses citent les documents fournis. Un réglage permet d’utiliser ses clés API Gemini, OpenAI ou Anthropic ; une option Gemini est également incluse par défaut. Projet de fin de cours en systèmes multi-agents à l’EMSI, réalisé avec Yasser Touil et Youssef Hachimi Alaoui.",
         "socraAlt": "Interface du tuteur Socra guidant l’étudiant par une question sur un document de cours"
+      },
+      "orbit": {
+        "title": "Orbit 3D Vision",
+        "description": "Notre équipe a conçu un outil de reconstruction 3D à partir de photos prises au smartphone. Nous avons comparé le rendu d’une tasse en rotation aux photos et étudié la conversion de nuages de points en voxels.",
+        "orbitAlt": "Comparaison entre une photo de tasse et son rendu 3D, à côté d’un nuage de points de chaise"
       }
     },
-    "shipping": "D’AUTRES PROJETS SONT EN PRÉPARATION"
+    "shipping": "D’AUTRES PROJETS SONT EN PRÉPARATION",
+    "source": "Code source",
+    "preview": "Voir la capture"
   },
   "experience": {
-    "title": "MON PARCOURS À CE JOUR",
+    "title": "Expérience professionnelle",
     "role": "STAGE / POSTE",
-    "education": "FORMATION",
+    "education": "Formation",
     "items": {
       "mobiconnect": {
         "title": "Stage de fin d’études",
@@ -123,7 +129,7 @@
       "engineering": {
         "title": "Diplôme d’ingénieur — IA & Data Science",
         "school": "EMSI · Rabat",
-        "dates": "2024 — 2026"
+        "dates": "2024 — 2027"
       },
       "bachelor": {
         "title": "Licence professionnelle — Ingénierie des applications mobiles",
@@ -135,13 +141,14 @@
         "school": "EST · Salé",
         "dates": "2019 — 2021"
       }
-    }
+    },
+    "intro": "Mes expériences en développement logiciel et en IA appliquée."
   },
   "contact": {
-    "title": "ET SI ON ÉCHANGEAIT ?",
-    "subtitle": "Une question, une idée ou juste envie de dire bonjour ? Laissez un mot ou envoyez-moi un message privé.",
+    "title": "Travaillons ensemble",
+    "subtitle": "Un projet en tête ou une opportunité à discuter ? Contactez-moi par e-mail ou sur LinkedIn.",
     "marquee": "DIRE BONJOUR ✦ PARTAGER UNE IDÉE ✦ RESTER EN CONTACT ✦",
-    "guestbook": "LIVRE D’OR",
+    "guestbook": "Livre d’or",
     "notes": "MESSAGES",
     "loading": "Chargement des messages…",
     "guestbookOffline": "Le service de livre d’or partagé est indisponible. Essayez la messagerie privée.",
@@ -169,6 +176,8 @@
     "sendError": "Une erreur est survenue. Veuillez réessayer.",
     "inboxOffline": "La messagerie privée n’est pas encore configurée. Vous pouvez m’écrire par e-mail.",
     "emailMe": "M’écrire",
-    "sending": "Envoi du message…"
-  }
+    "sending": "Envoi du message…",
+    "connect": "Me retrouver sur LinkedIn"
+  },
+  "theme": "Mode sombre"
 }

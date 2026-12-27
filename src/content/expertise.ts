@@ -1,8 +1,8 @@
 export const expertise = [
-  { key: 'rag', color: 'pink', illustration: 'workflow' },
-  { key: 'automation', color: 'blue', illustration: 'terminal' },
-  { key: 'fullstack', color: 'green', illustration: 'server' },
-  { key: 'ml', color: 'yellow', illustration: 'chart' },
-  { key: 'backend', color: 'orange', illustration: 'database' },
-  { key: 'mlops', color: 'purple', illustration: 'pipeline' },
+  { key: 'rag', tools: ['RAG', 'pgvector', 'Gemini'] },
+  { key: 'automation', tools: ['n8n', 'ADB', 'MobSF'] },
+  { key: 'fullstack', tools: ['Next.js', 'Node.js', 'Supabase'] },
+  { key: 'ml', tools: ['Python', 'NLP', 'MediaPipe Tasks Vision'] },
+  { key: 'backend', tools: ['FastAPI', 'PostgreSQL', 'MongoDB'] },
+  { key: 'mlops', tools: ['Docker', 'Git', 'Azure'] },
 ] as const

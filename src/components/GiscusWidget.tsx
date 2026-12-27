@@ -8,12 +8,18 @@ const config = {
   categoryId: import.meta.env.VITE_GISCUS_CATEGORY_ID ?? '',
 }
 
-type GiscusWidgetProps = { language: 'en' | 'fr' }
+export const guestbookReady = Object.values(config).every((value) =>
+  Boolean(value.trim()),
+)
 
-export function GiscusWidget({ language }: GiscusWidgetProps) {
+type GiscusWidgetProps = { dark: boolean; language: 'en' | 'fr' }
+
+export function GiscusWidget({ language, dark }: GiscusWidgetProps) {
   const { t } = useTranslation()
   const containerRef = useRef<HTMLDivElement>(null)
-  const configured = Object.values(config).every((value) => Boolean(value?.trim()))
+  const configured = Object.values(config).every((value) =>
+    Boolean(value?.trim()),
+  )
 
   useEffect(() => {
     const container = containerRef.current
@@ -33,16 +39,22 @@ export function GiscusWidget({ language }: GiscusWidgetProps) {
     script.dataset.reactionsEnabled = '1'
     script.dataset.emitMetadata = '0'
     script.dataset.inputPosition = 'top'
-    script.dataset.theme = 'light'
+    script.dataset.theme = dark ? 'dark' : 'light'
     script.dataset.lang = language
 
     container.replaceChildren(script)
     return () => container.replaceChildren()
-  }, [configured, language])
+  }, [configured, language, dark])
 
   if (!configured) {
     return <p className="service-message">{t('contact.giscusSetup')}</p>
   }
 
-  return <div className="giscus-embed giscus" ref={containerRef} aria-label={t('contact.giscusLabel')} />
+  return (
+    <div
+      className="giscus-embed giscus"
+      ref={containerRef}
+      aria-label={t('contact.giscusLabel')}
+    />
+  )
 }
