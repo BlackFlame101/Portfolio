@@ -6,3 +6,11 @@ export const expertise = [
   { key: 'deploy', icon: 'server', refs: ['delege', 'mobiconnect'] },
   { key: 'software', icon: 'code', refs: ['socra', 'delege', 'air'] },
 ] as const
+export const tools = {
+  gen: ['pgvector', 'Gemini', 'OpenAI', 'Anthropic'],
+  ml: ['Python', 'PyTorch', 'scikit-learn', 'NumPy', 'pandas'],
+  vision: ['OpenCV', 'MediaPipe', 'Hunyuan3D', 'Three.js'],
+  data: ['PostgreSQL', 'Spark', 'Kafka', 'MongoDB'],
+  deploy: ['FastAPI', 'Docker', 'Redis', 'Celery', 'n8n'],
+  software: ['TypeScript', 'Next.js', 'React', 'Node.js', 'Spring Boot'],
+} as const

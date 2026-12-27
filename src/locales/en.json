@@ -14,10 +14,10 @@
     "dark": "Dark mode",
     "skip": "Skip to content"
   },
-  "availability": "Available for a 4–6 month internship from February 2027",
+  "availability": "Open to PFE internships · February 2027 onwards",
   "role": "AI & Data Science Engineering Student",
-  "intro": "I build AI systems that answer questions from company documents, reconstruct 3D objects from photos and automate security audits.",
-  "context": "I’m in my final year at EMSI Rabat. Across three companies, I’ve worked on mobile apps, recruitment software and AI-assisted automation.",
+  "intro": "I build AI systems that retrieve information from documents, reconstruct 3D objects from photos and automate workflows.",
+  "context": "Final-year engineering student at EMSI Rabat with experience across three companies.",
   "location": "Morocco · Open to international opportunities",
   "graduation": "Expected graduation in August 2027",
   "explore": "Explore my projects",
@@ -37,7 +37,7 @@
   "languages": "Languages",
   "levels": "Arabic and Amazigh · Native;English · Fluent;French · Upper intermediate",
   "contact": "Let’s talk about AI engineering opportunities",
-  "seek": "I’m looking for a 4–6 month final-year internship in applied AI, machine learning or data science starting in February 2027.",
+  "seek": "I’m looking for a 4–6 month final-year internship in applied AI, machine learning or data science starting in February 2027 or later.",
   "live": "Live demo",
   "demo": "Windows demo",
   "study": "Case study",
@@ -55,7 +55,7 @@
     "mobiconnect": {
       "date": "Jul – Aug 2026 · Casablanca",
       "role": "AI & Automation Engineering Intern",
-      "body": "Built a local Android audit platform with ADB device checks and MobSF app analysis.;Normalized findings, calculated deterministic risk scores and generated HTML and PDF reports.;Added retrieval-based remediation suggestions for human review.;Automated the workflow with Docker and n8n."
+      "body": "Built a local Android audit platform with ADB device checks and MobSF app analysis.;Normalized findings, calculated deterministic risk scores and generated HTML and PDF reports.;Integrated a RAG pipeline that proposes remediation steps for human review.;Containerized the platform with Docker and orchestrated audits with n8n."
     },
     "talentmind": {
       "date": "Jul – Sep 2025 · Rabat",
@@ -79,18 +79,18 @@
     "dut": "EST Salé · 2019–2021"
   },
   "skill": {
-    "gen": "Generative AI & retrieval;RAG, embeddings, semantic search, multi-agent workflows, document parsing, prompt design, LLM evaluation, Gemini, OpenAI and Anthropic APIs",
-    "ml": "Machine learning & deep learning;Python, PyTorch, scikit-learn, NumPy, pandas, NLP, model training and evaluation",
-    "vision": "Computer vision & 3D;OpenCV, MediaPipe, image classification, Hunyuan3D, Gaussian Splatting, point clouds and voxels",
-    "data": "Data engineering;SQL, PostgreSQL, pgvector, MongoDB, ETL, Apache Spark, Kafka and distributed processing",
-    "deploy": "AI engineering & deployment;FastAPI, Docker, Linux, Redis, Celery, Git, GitHub, Fly.io and n8n",
-    "software": "Software engineering;TypeScript, JavaScript, Next.js, React, Node.js, Java, Spring Boot, REST APIs and Supabase"
+    "gen": "Generative AI & retrieval;Document ingestion, semantic retrieval, agent orchestration and evaluation.",
+    "ml": "Machine learning & deep learning;Training and evaluation across datasets, from custom networks to pretrained models.",
+    "vision": "Computer vision & 3D;Image classification, gesture recognition and multi-view reconstruction.",
+    "data": "Data engineering;Cleaning, joining and aggregating event streams and batch data.",
+    "deploy": "AI engineering & deployment;Serving models, running background jobs and orchestrating workflows.",
+    "software": "Software engineering;Web interfaces, application services and REST APIs."
   },
   "socra": {
     "category": "Generative AI",
     "tag": "A tutor grounded in course documents",
-    "summary": "Students upload a course PDF, work through guided questions and check the pages behind each explanation. The same material feeds practice exams.",
-    "focus": "Document ingestion and semantic retrieval;Socratic dialogue, explanations and assessment generation",
+    "summary": "I built a document retrieval pipeline and tutoring agents that guide students through questions, explain concepts with page references and generate practice exams.",
+    "focus": "105 offline tests passed across 8 suites;Checks routing, lesson structure and grading logic with simulated model calls.",
     "contribution": "I built the document pipeline, the tutoring interface and the agents that handle dialogue, explanations and exams. I also implemented background exam processing and tested the lesson and citation logic.",
     "architecture": "Course PDFs;Parse and split by page;Embeddings in pgvector;Question and hybrid retrieval;Tutor, explainer or exam worker;Feedback with references",
     "decision": "I kept the page number with each passage so a student can inspect the source. Hybrid retrieval combines semantic matches with course terms. The tutor asks for the next step, the explainer develops a topic and the exam worker prepares questions asynchronously.",
@@ -101,44 +101,71 @@
     "zoom": "Open full screenshot",
     "reference": "Source check · MLOps, chapter 5.3, page 15",
     "check": "The exercise feedback names the missing parameter. The course example confirms it. Prefect can retry a transient failure twice, waiting ten seconds between attempts. A missing column needs a data correction instead.",
-    "tour": "A guided question, a Prefect explanation and feedback on a practice answer."
+    "tour": "A guided question, a Prefect explanation and feedback on a practice answer.",
+    "guide": "Illustrative lesson · Prefect retries",
+    "prompts": "Why retry a failed task?;What does retries=2 mean?;My answer was “retries and delay”.",
+    "replies": "Imagine a network drive is temporarily unavailable. Would waiting help? Now imagine the input is missing a column. What changes?;Prefect can make two more attempts after a failure. Here it waits ten seconds between attempts.;You found retries. The second parameter is retry_delay_seconds. It controls how long Prefect waits before retrying.",
+    "original": "Open original app screen",
+    "exercise": "Sample exercise"
   },
   "orbit": {
     "category": "Computer vision",
     "tag": "From smartphone photos to 3D objects",
-    "summary": "I explored two ways to recover shape from photos. Hunyuan3D generates a mesh, while Gaussian Splatting fits a scene to several views of the same object.",
-    "focus": "Eight photos of a decorative vessel;20 held-out mug frames for evaluation",
+    "summary": "I built a viewer for Hunyuan3D meshes generated from reference images and a separate pipeline that fits 3D Gaussians to reproduce observed views.",
+    "focus": "Gaussian Splatting · 20 held-out mug frames;Mean silhouette IoU was 0.9606 before compression and 0.9581 after.",
     "contribution": "I built the capture workflow, reconstruction tools and interactive viewer. I compared full and compressed representations and evaluated the renderings against withheld frames.",
     "architecture": "Smartphone views;Foreground masks;Camera poses;Gaussian fitting;Compact model;Render and compare",
-    "decision": "I kept the generative mesh and fitted Gaussian pipelines separate. For the vessel, I compressed the fitted scene and compared silhouettes. The interactive mesh below comes from a smoothed density grid of the Gaussian centers. The point and voxel views use those same centers.",
+    "decision": "Hunyuan3D-2mv produces geometry I can inspect from any angle, including surfaces inferred from limited input. Gaussian Splatting lets me compare rendered views with photographs. A convincing rendering alone doesn’t verify the underlying shape. The vessel and mug measurements below concern only the Gaussian pipeline.",
     "result": "Eight training views produced 20,713 Gaussians. The compact vessel scored 0.9735 silhouette IoU on those same views. In a separate mug experiment, I excluded 20 frames from fitting and turn detection. Mean silhouette IoU was 0.9606 for the full model and 0.9581 after compression.",
     "limit": "IoU divides the overlap of two masks by their union. Interpolated camera poses and nearby video frames make this a limited view test. A matching outline cannot establish depth, wall thickness or internal geometry.",
-    "modes": "Mesh;Points;Voxels",
+    "modes": "Solid;Texture;Points;Wireframe",
     "rotate": "Rotate the vessel",
     "photo": "Source photo",
     "video": "Five-second rotation of the reconstructed vessel",
     "compare": "Mug frame 25 beside its rendering in Orbit’s Research Lab",
-    "fallback": "Interactive 3D unavailable. Watch the rotation above.",
-    "open": "Interactive 3D"
+    "fallback": "Unable to display this model. Try another model or a WebGL browser.",
+    "open": "Interactive Hunyuan3D models",
+    "models": "Figurine A;Figurine B;Mug",
+    "drag": "Drag or use ← → to rotate · Select a photo to compare",
+    "full": "Toggle fullscreen",
+    "reset": "Reset view",
+    "play": "Start rotation",
+    "pause": "Pause rotation",
+    "closer": "Zoom in",
+    "farther": "Zoom out",
+    "experiment": "Gaussian Splatting · Decorative vessel",
+    "references": "Photos",
+    "return": "Back to 3D",
+    "angles": "Mug 0°;Mug 90°;Mug 180°;Mug 225°;Mug 315°",
+    "sides": "Front;Right side;Left side;Back;Top"
   },
   "delege": {
     "category": "Conversational AI",
     "tag": "A multilingual WhatsApp assistant",
     "summary": "Délégé answers customer questions in Darija, Arabic, French and English using a business’s documents and Shopify product data.",
-    "focus": "Asynchronous message processing;Company-specific retrieval and human handoff",
+    "focus": "4 languages · Functional prototype;I connected WhatsApp to document retrieval, Shopify and human handoff.",
     "contribution": "I built the WhatsApp bridge, the FastAPI service and the Next.js dashboard for managing agents, documents and conversations. I connected the retrieval pipeline to product data and added manual takeover.",
     "architecture": "WhatsApp;Baileys bridge;FastAPI;Redis and Celery;pgvector and Shopify;Gemini or human agent",
     "decision": "A queue lets the bridge receive messages while a worker retrieves business context and generates a reply. Keeping a human takeover option lets the business handle exceptions directly.",
-    "result": "The example below tests one delivery policy in four languages. Compare the destination and time window with the source. The replies are illustrative, with no live customer data.",
+    "result": "The four illustrative scenarios cover delivery, product lookup, missing policy information and escalation. Switch languages to compare the replies with each example source.",
     "limit": "This prototype has no published per-language accuracy or latency benchmark. Transliteration and mixed-language questions still need separate evaluation.",
     "sample": "Illustrative conversation · Prototype",
     "source": "Sample policy · Rabat deliveries take 2–3 business days.",
-    "languages": "Darija;العربية;FR;EN",
+    "languages": "Darija;العربية;Français;English",
     "questions": "Salam, wach kayn livraison l Rabat w ch7al katakhod?;هل توصلون إلى الرباط؟ كم يستغرق التوصيل؟;Vous livrez à Rabat en combien de temps ?;How long does delivery to Rabat take?",
     "answers": "Wa 3alaykom salam! Ah, kanwesslo l Rabat f 2 tal 3 iyam dyal lkhedma.;نعم، نوصل إلى الرباط خلال يومين إلى ثلاثة أيام عمل.;Oui, la livraison à Rabat prend 2 à 3 jours ouvrés.;We deliver to Rabat in 2–3 business days.",
     "alt": "Agent templates and language options;Document upload and indexing status;Shopify store connection settings",
     "screens": "Agent setup;Knowledge base;Shopify",
-    "tour": "Configure an agent, upload a knowledge document and open the Shopify integration."
+    "tour": "Configure an agent, upload a knowledge document and open the Shopify integration.",
+    "scenarios": "Delivery;Product search;Returns;Human handoff",
+    "products": "Wach kayn sac k7el?;هل توجد حقيبة سوداء؟;Avez-vous un sac noir ?;Do you have a black bag?",
+    "stock": "Ah, kayn sac k7el b 180 DH.;نعم، لدينا حقيبة سوداء بسعر 180 درهمًا.;Oui, le sac noir est disponible à 180 DH.;Yes, the black bag is available for 180 MAD.",
+    "returns": "N9der nrje3 produit mn b3d 30 youm?;هل يمكنني إرجاع المنتج بعد 30 يومًا؟;Puis-je retourner un article après 30 jours ?;Can I return an item after 30 days?",
+    "missing": "Ma l9itch had lma3louma. Nwaslek m3a chi wa7ed mn l’équipe?;لم أجد هذه المعلومة. هل أحيلك إلى أحد أفراد الفريق؟;Je ne trouve pas ce délai. Voulez-vous parler à un conseiller ?;I couldn’t find that time limit. Would you like to speak to someone?",
+    "handoff": "Bghit nhder m3a chi wa7ed.;أريد التحدث مع أحد الموظفين.;Je souhaite parler à un conseiller.;Could I speak to a person?",
+    "transfer": "Wakha, ghadi ndwez lik l’équipe.;سأحوّلك إلى فريق الدعم.;Je vous mets en relation avec l’équipe.;I’ll transfer you to the support team.",
+    "trace": "Example source and action",
+    "traces": "Delivery policy · Rabat · Quote the 2–3 business day window.;Sample catalog · Black bag · In stock at 180 MAD.;Return policy · No deadline listed · Ask before escalating.;Direct request · Pause automated replies and hand over to support."
   },
   "waste": {
     "category": "Image classification",
@@ -150,7 +177,8 @@
     "result": "TrashNet supplied 1,668 training, 359 validation and 357 test images. RealWaste supplied 1,547 adaptation, 618 validation and 927 test images for the known classes. In the original condition, EfficientNet-B0 fell from 0.95 to 0.54 macro F1 across datasets.",
     "limit": "The public demo includes weights and summary tables. The full training history and raw datasets are unavailable in the repository, so the table supports comparisons but cannot reproduce every training run.",
     "table": "Macro F1 before adaptation, rounded to two decimals",
-    "model": "Model"
+    "model": "Model",
+    "metric": "EfficientNet-B0 · Macro F1 fell from 0.95 on TrashNet to 0.54 on RealWaste before adaptation."
   },
   "food": {
     "category": "Data engineering",
@@ -163,21 +191,33 @@
     "result": "The saved run reduced 15,672 delivered rows to 15,354 unique orders. The native expression took 0.370 s versus 1.266 s for the UDF in this run. Batch 17 logged 225 session rows.",
     "limit": "The demo used a two-minute watermark instead of the configured ten minutes. The last batch commit was not verified. Timings describe a single local run.",
     "table": "Spark SQL output · two cities",
-    "head": "City;Orders;Revenue (MAD)"
+    "head": "City;Orders;Revenue (MAD)",
+    "metric": "318 duplicate rows removed from 15,672 delivered orders.",
+    "flow": "Orders;Kafka;Spark;Sessions"
   },
   "applyr": {
     "category": "Information retrieval",
     "summary": "I built a pipeline to extract internship listings, normalize requirements, detect duplicates and rank matches for human review.",
-    "result": "A manual audit of 58 records found 10 unsuitable results among 30 surfaced listings, three possible misses and two suppressed duplicates. AI design tools in creative jobs caused false positives."
+    "result": "A manual audit of 58 records found 10 unsuitable results among 30 surfaced listings, three possible misses and two suppressed duplicates. AI design tools in creative jobs caused false positives.",
+    "metric": "10 of 30 surfaced listings were unsuitable in a manual review.",
+    "flow": "Listings;Normalize;Deduplicate;Review"
   },
   "air": {
     "category": "Browser vision",
     "summary": "AirWriter tracks hand gestures and maps them to a mirrored drawing canvas. Camera frames stay on the device.",
-    "video": "Hand gestures draw letters in different colors in AirWriter."
+    "video": "Hand gestures draw letters in different colors in AirWriter.",
+    "metric": "18-second hand-tracking demo · Processed locally in the browser."
   },
   "audit": "Review findings",
   "load": "Loading…",
   "note1": "What a silhouette can’t measure",
   "note2": "Why a classifier can lose accuracy on new data",
-  "tour": "Watch a 12-second screenshot tour"
+  "tour": "Watch a 12-second screenshot tour",
+  "copy": "Copy email",
+  "copied": "Email copied",
+  "note3": "What 105 offline tests tell us about a tutor",
+  "seo": {
+    "title": "Badr-Eddine Benouari · AI Engineering, Machine Learning & Computer Vision",
+    "description": "AI and Data Science engineering student at EMSI Rabat building multilingual assistants, retrieval systems and 3D reconstruction tools. Available from February 2027."
+  }
 }

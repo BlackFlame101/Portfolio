@@ -6,7 +6,7 @@ import '@fontsource-variable/geist'
 import '@fontsource-variable/jetbrains-mono'
 import './index.css'
 import { assetUrl } from './lib/assetUrl'
-import { expertise } from './content/expertise'
+import { expertise, tools } from './content/expertise'
 import { education, experience } from './content/experience'
 import {
   projects,
@@ -102,6 +102,9 @@ function Header() {
     const lang = i18n.language === 'en' ? 'fr' : 'en'
     document.documentElement.lang = lang
     localStorage.setItem('lang', lang)
+    const link = new URL(location.href)
+    link.searchParams.set('lang', lang)
+    history.replaceState(null, '', link)
     void i18n.changeLanguage(lang)
   }
   return (
@@ -120,7 +123,7 @@ function Header() {
           aria-label={t('nav.home')}
           onClick={() => setOpen(false)}
         >
-          BE<span>.</span>
+          B<span>E</span>B
         </a>
         <button
           className="menu"
@@ -156,6 +159,27 @@ function Header() {
     </header>
   )
 }
+function CopyEmail() {
+  const { t } = useTranslation()
+  const [copied, setCopied] = useState(false)
+  return (
+    <button
+      className="source"
+      aria-live="polite"
+      onClick={async () => {
+        try {
+          await navigator.clipboard.writeText(t('email'))
+          setCopied(true)
+          window.setTimeout(() => setCopied(false), 2200)
+        } catch {
+          window.prompt(t('copy'), t('email'))
+        }
+      }}
+    >
+      {t(copied ? 'copied' : 'copy')}
+    </button>
+  )
+}
 function Social({ full = false }: { full?: boolean }) {
   const { t } = useTranslation()
   return (
@@ -170,7 +194,12 @@ function Social({ full = false }: { full?: boolean }) {
         <Icon name="mail" />
         {full ? t('email') : t('mail')}
       </a>
-      {full && <CV />}
+      {full && (
+        <>
+          <CopyEmail />
+          <CV />
+        </>
+      )}
     </div>
   )
 }
@@ -189,7 +218,6 @@ function Hero() {
           <p>{t('context')}</p>
           <div className="facts">
             <span>{t('location')}</span>
-            <span>{t('graduation')}</span>
           </div>
           <div className="actions">
             <a href="#projects" className="btn primary">
@@ -214,14 +242,17 @@ function Actions({ id, inside = false }: { id: Project; inside?: boolean }) {
   const p = projects[id]
   return (
     <div className="actions">
-      {'live' in p && (
+      {'live' in p && (inside || id !== 'waste') && (
         <a className="btn primary" href={p.live}>
           <Icon name="external" />
           {t(id === 'waste' ? 'demo' : 'live')}
         </a>
       )}
       {!inside && id !== 'applyr' && id !== 'air' && (
-        <a className={'btn ' + ('live' in p ? '' : 'primary')} href={route(id)}>
+        <a
+          className={'btn ' + ('live' in p && id !== 'waste' ? '' : 'primary')}
+          href={route(id)}
+        >
           {t(
             id === 'orbit'
               ? 'research'
@@ -249,10 +280,34 @@ function Actions({ id, inside = false }: { id: Project; inside?: boolean }) {
 function Demo({ id }: { id: 'socra' | 'delege' }) {
   const { t } = useTranslation()
   const [i, setI] = useState(0)
-  const part = (key: string) => t(id + '.' + key).split(';')[i]
+  const [scenario, setScenario] = useState(0)
   const socra = id === 'socra'
+  const part = (key: string) => t(id + '.' + key).split(';')[i]
+  const ids = [
+    ['questions', 'answers'],
+    ['products', 'stock'],
+    ['returns', 'missing'],
+    ['handoff', 'transfer'],
+  ][scenario]
   return (
     <div className={'demo ' + id}>
+      {!socra && (
+        <label className="scenario">
+          {t('delege.sample')}
+          <select
+            value={scenario}
+            onChange={(e) => setScenario(Number(e.target.value))}
+          >
+            {t('delege.scenarios')
+              .split(';')
+              .map((v, j) => (
+                <option key={v} value={j}>
+                  {v}
+                </option>
+              ))}
+          </select>
+        </label>
+      )}
       <div className="switch">
         {t(socra ? 'socra.modes' : 'delege.languages')
           .split(';')
@@ -263,30 +318,34 @@ function Demo({ id }: { id: 'socra' | 'delege' }) {
           ))}
       </div>
       {socra ? (
-        <>
-          <a
-            href={assetUrl(socraScreens[i])}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={t('socra.zoom')}
-          >
-            <img src={assetUrl(socraScreens[i])} alt={part('captions')} />
-            <Icon name="external" />
+        <div className="dialogue" aria-live="polite">
+          <small>{t('socra.guide')}</small>
+          <b>{part('prompts')}</b>
+          <p>{part('replies')}</p>
+          <details>
+            <summary>{t('socra.reference')}</summary>
+            <code>@task(retries=2, retry_delay_seconds=10)</code>
+          </details>
+          <a href={assetUrl(socraScreens[i])} target="_blank" rel="noreferrer">
+            {t('socra.original')} ↗
           </a>
-          <p aria-live="polite">{part('captions')}</p>
-        </>
+        </div>
       ) : (
         <>
-          <small>{t('delege.sample')}</small>
           <div
             className="chat"
             aria-live="polite"
             lang={['ary', 'ar', 'fr', 'en'][i]}
+            dir={i === 1 ? 'rtl' : 'ltr'}
           >
-            <p dir="auto">{part('questions')}</p>
-            <p dir="auto">{part('answers')}</p>
+            {ids.map((k) => (
+              <p key={k}>{part(k)}</p>
+            ))}
           </div>
-          <small>{t('delege.source')}</small>
+          <details>
+            <summary>{t('delege.trace')}</summary>
+            <p>{t('delege.traces').split(';')[scenario]}</p>
+          </details>
         </>
       )}
     </div>
@@ -307,32 +366,45 @@ function Clip({ air = false }: { air?: boolean }) {
     />
   )
 }
+function OrbitPreview() {
+  const { t } = useTranslation()
+  const [ready, setReady] = useState(false)
+  const [node, setNode] = useState<HTMLDivElement | null>(null)
+  useEffect(() => {
+    if (!node || ready) return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setReady(true)
+      },
+      { rootMargin: '180px' },
+    )
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [node, ready])
+  return (
+    <div ref={setNode} className="preview">
+      {ready && (
+        <Suspense fallback={<p>{t('load')}</p>}>
+          <Viewer />
+        </Suspense>
+      )}
+    </div>
+  )
+}
 function Feature() {
   const { t } = useTranslation()
   return (
     <section id="projects" className="wrap section">
       <h2>{t('projects')}</h2>
-      {featured.map((id, i) => (
+      {featured.map((id) => (
         <article key={id} id={id} className="feature">
-          {id === 'orbit' ? (
-            <div className="orbit">
-              <Clip />
-              <a className="viewerLink" href={route('orbit') + '/viewer'}>
-                <Icon name="cube" />
-                {t('orbit.open')}
-              </a>
-            </div>
-          ) : (
-            <Demo id={id} />
-          )}
+          {id === 'orbit' ? <OrbitPreview /> : <Demo id={id} />}
           <div>
-            <div className="label">
-              0{i + 1} / {t(id + '.category')}
-            </div>
+            <div className="label">{t(id + '.category')}</div>
             <h3>{projects[id].name}</h3>
             <b>{t(id + '.tag')}</b>
             <p>{t(id + '.summary')}</p>
-            <ul>
+            <ul className="outcome">
               {t(id + '.focus')
                 .split(';')
                 .map((line) => (
@@ -390,6 +462,7 @@ function Work() {
                   {title}
                 </h3>
                 <p>{body}</p>
+                <Tags items={tools[key]} />
                 <div className="refs">
                   {t('used')} →{' '}
                   {refs.map((ref) => (
@@ -417,9 +490,34 @@ function More() {
         <div className="grid">
           {additional.map((id) => (
             <article id={id} key={id}>
+              {id === 'air' ? (
+                <Clip air />
+              ) : id === 'waste' ? (
+                <div className="mini bars">
+                  <span>EfficientNet-B0 · F1</span>
+                  <div>
+                    TrashNet <meter min="0" max="1" value=".95" /> 0.95
+                  </div>
+                  <div>
+                    RealWaste <meter min="0" max="1" value=".54" /> 0.54
+                  </div>
+                </div>
+              ) : (
+                <div className="mini">
+                  {t(id + '.flow')
+                    .split(';')
+                    .map((stage, i) => (
+                      <React.Fragment key={stage}>
+                        {i > 0 && ' → '}
+                        <span>{stage}</span>
+                      </React.Fragment>
+                    ))}
+                </div>
+              )}
               <div className="label">{t(id + '.category')}</div>
               <h3>{projects[id].name}</h3>
               <p>{t(id + '.summary')}</p>
+              <p className="metric">{t(id + '.metric')}</p>
               <Tags items={projects[id].stack} />
               {id === 'applyr' ? (
                 <details>
@@ -429,7 +527,6 @@ function More() {
               ) : (
                 <Actions id={id} />
               )}
-              {id === 'air' && <Clip air />}
             </article>
           ))}
         </div>
@@ -440,36 +537,50 @@ function More() {
 function About() {
   const { t } = useTranslation()
   return (
-    <section className="wrap section" id="about">
-      <div className="grid">
-        <div>
-          <h2>{t('education')}</h2>
-          {education.map((id) => (
-            <div className="degree" key={id}>
-              <b>{t('degree.' + id)}</b>
-              <p>{t('school.' + id)}</p>
-              {id === 'engineering' && <strong>{t('graduation')}</strong>}
-            </div>
-          ))}
-        </div>
-        <div>
-          <h2>{t('languages')}</h2>
-          {t('levels')
-            .split(';')
-            .map((v) => (
-              <p key={v}>{v}</p>
+    <>
+      <section className="wrap section" id="about">
+        <div className="grid">
+          <div>
+            <h2>{t('education')}</h2>
+            {education.map((id) => (
+              <div className="degree" key={id}>
+                <b>{t('degree.' + id)}</b>
+                <p>{t('school.' + id)}</p>
+                {id === 'engineering' && <strong>{t('graduation')}</strong>}
+              </div>
             ))}
-          <h3>{t('about')}</h3>
-          <p>{t('bio')}</p>
-          <p>{t('bio2')}</p>
+          </div>
+          <div>
+            <h2>{t('languages')}</h2>
+            {t('levels')
+              .split(';')
+              .map((v) => (
+                <p key={v}>{v}</p>
+              ))}
+            <h3>{t('about')}</h3>
+            <p>{t('bio')}</p>
+            <p>{t('bio2')}</p>
+          </div>
         </div>
-      </div>
-      <h3>{t('notes')}</h3>
-      <div className="notes">
-        <a href={route('orbit') + '/results'}>{t('note1')} →</a>
-        <a href={route('waste') + '/results'}>{t('note2')} →</a>
-      </div>
-    </section>
+      </section>
+      <section className="wrap section articles">
+        <h2>{t('notes')}</h2>
+        {(['orbit', 'waste', 'socra'] as const).map((id, i) => (
+          <details key={id}>
+            <summary>
+              {t('note' + (i + 1))}
+              <small>{projects[id].name}</small>
+            </summary>
+            <Flow value={t(id + '.architecture')} />
+            <p>{t(id + '.result')}</p>
+            <p>{t(id + '.limit')}</p>
+            <a className="source" href={route(id) + '/results'}>
+              {t('study')} →
+            </a>
+          </details>
+        ))}
+      </section>
+    </>
   )
 }
 
@@ -612,6 +723,8 @@ function CaseStudy({ id }: { id: Study }) {
       {id === 'orbit' && (
         <>
           <h2 id="viewer">{t('orbit.open')}</h2>
+          <OrbitPreview />
+          <h2>{t('orbit.experiment')}</h2>
           <div className="comparison">
             <figure>
               <img src={assetUrl('media/photo.webp')} alt={t('orbit.photo')} />
@@ -619,9 +732,6 @@ function CaseStudy({ id }: { id: Study }) {
             </figure>
             <Clip />
           </div>
-          <Suspense fallback={<p>{t('load')}</p>}>
-            <Viewer />
-          </Suspense>
         </>
       )}
       <a className="source end" href={'#' + id}>
@@ -642,12 +752,19 @@ function App() {
     return () => window.removeEventListener('hashchange', update)
   }, [])
   useEffect(() => {
-    document.title =
-      (id ? projects[id].name : t('role')) +
-      ' · ' +
-      t('name') +
-      ' ' +
-      t('surname')
+    document.title = id
+      ? projects[id].name + ' · ' + t('name') + ' ' + t('surname')
+      : t('seo.title')
+    const description = t(id ? id + '.summary' : 'seo.description')
+    document
+      .querySelector('meta[name=description]')
+      ?.setAttribute('content', description)
+    document
+      .querySelector('meta[property="og:description"]')
+      ?.setAttribute('content', description)
+    document
+      .querySelector('meta[property="og:title"]')
+      ?.setAttribute('content', document.title)
   }, [id, t])
   useEffect(() => {
     const target = id ? hash.split('/')[3] : hash.slice(1)
