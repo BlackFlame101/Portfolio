@@ -89,12 +89,12 @@
       "socra": {
         "title": "Socra",
         "description": "A Socratic AI tutor for university students. Add course PDFs and notes, then work toward an insight through guided questions rather than receiving a direct answer. Responses cite the supplied course material. A bring your own API key setting supports Gemini, OpenAI, and Anthropic; the app also includes a default Gemini option. Built as a Multi-Agent Systems course capstone at EMSI with Yasser Touil and Youssef Hachimi Alaoui.",
-        "socraAlt": "Socra Socratic study companion interface with a guided question about course material"
+        "socraAlt": "Socra homepage with a bust of Socrates and options to start learning or try an example"
       },
       "orbit": {
         "title": "Orbit 3D Vision",
         "description": "Our team built a tool that reconstructs 3D objects from smartphone photos. We compared rendered views with photographs of a rotating mug and explored how point clouds translate into voxels.",
-        "orbitAlt": "Orbit comparing a mug photo with its 3D rendering beside a chair point cloud"
+        "orbitAlt": "Orbit AI Studio showing a 3D figurine reconstructed from a front photo"
       }
     },
     "shipping": "MORE PROJECTS IN THE WORKS",

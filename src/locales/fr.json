@@ -89,12 +89,12 @@
       "socra": {
         "title": "Socra",
         "description": "Un tuteur IA socratique destiné aux étudiants universitaires. Ajoutez les PDF et notes de cours, puis progressez vers une idée grâce à des questions guidées plutôt qu’une réponse toute faite. Les réponses citent les documents fournis. Un réglage permet d’utiliser ses clés API Gemini, OpenAI ou Anthropic ; une option Gemini est également incluse par défaut. Projet de fin de cours en systèmes multi-agents à l’EMSI, réalisé avec Yasser Touil et Youssef Hachimi Alaoui.",
-        "socraAlt": "Interface du tuteur Socra guidant l’étudiant par une question sur un document de cours"
+        "socraAlt": "Accueil de Socra avec un buste de Socrate et deux options pour commencer ou essayer un exemple"
       },
       "orbit": {
         "title": "Orbit 3D Vision",
         "description": "Notre équipe a conçu un outil de reconstruction 3D à partir de photos prises au smartphone. Nous avons comparé le rendu d’une tasse en rotation aux photos et étudié la conversion de nuages de points en voxels.",
-        "orbitAlt": "Comparaison entre une photo de tasse et son rendu 3D, à côté d’un nuage de points de chaise"
+        "orbitAlt": "Orbit AI Studio présente une figurine en 3D reconstruite à partir d’une photo de face"
       }
     },
     "shipping": "D’AUTRES PROJETS SONT EN PRÉPARATION",
