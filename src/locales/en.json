@@ -87,7 +87,7 @@
     "ml": "Machine learning & deep learning;Training and evaluation across datasets, from custom networks to pretrained models.",
     "vision": "Computer vision & 3D;Image classification, gesture recognition and multi-view reconstruction.",
     "data": "Data engineering;Cleaning, joining and aggregating event streams and batch data.",
-    "deploy": "AI engineering & deployment;Serving models, running background jobs and orchestrating workflows.",
+    "deploy": "MLOps & deployment;Tracking experiments, reproducing training pipelines, automating tests and serving models.",
     "software": "Software engineering;Web interfaces, application services and REST APIs."
   },
   "socra": {

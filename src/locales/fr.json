@@ -87,7 +87,7 @@
     "ml": "Machine Learning et Deep Learning;Entraînement et évaluation sur plusieurs jeux de données, des architectures développées sur mesure aux modèles préentraînés.",
     "vision": "Vision par ordinateur et 3D;Classification d’images, reconnaissance de gestes et reconstruction multivue.",
     "data": "Ingénierie des données;Nettoyage, jointures et agrégation de données par lots et en continu.",
-    "deploy": "Déploiement et industrialisation de l’IA;Mise en service des modèles, traitement asynchrone et orchestration.",
+    "deploy": "MLOps et déploiement;Suivi des expériences, reproductibilité des entraînements, automatisation des tests et mise en service des modèles.",
     "software": "Génie logiciel;Interfaces web, services applicatifs et API REST."
   },
   "socra": {
