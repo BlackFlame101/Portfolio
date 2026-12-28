@@ -202,7 +202,9 @@
     "metric": "La F1 macro d’EfficientNet-B0 passe de 0,95 sur TrashNet à 0,54 sur RealWaste. Le score initial surestimait la capacité du modèle à généraliser.",
     "context": "Projet de Machine Learning",
     "adaptation": "Dans une expérience distincte sur RealWaste, la F1 macro de MobileNetV3 Large passe de 0,56 à 0,77 après adaptation (condition 0,25).",
-    "insight": "C’est en changeant de jeu de données que j’ai mieux compris ce que mon modèle avait appris. Les cinq catégories de matériaux restaient les mêmes, mais le score changeait. Je regarde désormais autant l’écart entre les deux jeux que les scores individuels."
+    "insight": "C’est en changeant de jeu de données que j’ai mieux compris ce que mon modèle avait appris. Les cinq catégories de matériaux restaient les mêmes, mais le score changeait. Je regarde désormais autant l’écart entre les deux jeux que les scores individuels.",
+    "screens": "Accueil;Scanner;Résultat;Comparaison",
+    "alt": "Accueil de WasteSorter et les cinq matériaux reconnus;Scanner prêt pour le calibrage de la caméra ou l’import d’une image;Image classée comme carton avec une confiance de 98,7 %;Comparaison des prédictions de deux modèles sur le même morceau de carton"
   },
   "food": {
     "category": "Traitement distribué",

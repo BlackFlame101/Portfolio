@@ -202,7 +202,9 @@
     "metric": "EfficientNet-B0’s macro F1 fell from 0.95 to 0.54 on RealWaste. The TrashNet score overstated how well the model would generalize.",
     "context": "Machine learning project",
     "adaptation": "In a separate RealWaste experiment, MobileNetV3 Large improved from 0.56 to 0.77 macro F1 after adaptation (condition 0.25).",
-    "insight": "I got a much better sense of what my classifier had learned when I changed the dataset. The five material labels stayed the same, but the score didn’t. I now look at the gap between datasets alongside the score on each one."
+    "insight": "I got a much better sense of what my classifier had learned when I changed the dataset. The five material labels stayed the same, but the score didn’t. I now look at the gap between datasets alongside the score on each one.",
+    "screens": "Home;Scanner;Result;Compare",
+    "alt": "WasteSorter home showing the five materials it recognizes;Material scanner ready for camera calibration or image upload;Uploaded image classified as cardboard with 98.7% confidence;Two models comparing their predictions for the same piece of cardboard"
   },
   "food": {
     "category": "Distributed data processing",

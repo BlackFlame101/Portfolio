@@ -597,16 +597,18 @@ function Evidence({ id }: { id: 'food' | 'waste' }) {
     </table>
   )
 }
-function DelegeScreens() {
+function ProjectScreens({ id }: { id: 'delege' | 'waste' }) {
   const { t } = useTranslation()
   const [index, setIndex] = useState(0)
-  const src = assetUrl(
-    'media/' + ['agent', 'knowledge', 'shopify'][index] + '.png',
-  )
+  const files =
+    id === 'waste'
+      ? ['waste-home', 'waste-scanner', 'waste-result', 'waste-compare']
+      : ['agent', 'knowledge', 'shopify']
+  const src = assetUrl('media/' + files[index] + '.png')
   return (
     <div className="dashboard">
       <div className="switch">
-        {t('delege.screens')
+        {t(id + '.screens')
           .split(';')
           .map((label, i) => (
             <button
@@ -619,7 +621,7 @@ function DelegeScreens() {
           ))}
       </div>
       <a href={src} target="_blank" rel="noreferrer">
-        <img src={src} alt={t('delege.alt').split(';')[index]} />
+        <img src={src} alt={t(id + '.alt').split(';')[index]} />
       </a>
     </div>
   )
@@ -638,6 +640,7 @@ function CaseStudy({ id }: { id: Study }) {
       <p>{t(id + '.summary')}</p>
       <Tags items={projects[id].stack} />
       <Actions id={id} inside />
+      {id === 'waste' && <ProjectScreens id="waste" />}
       <h2>{t('contribution')}</h2>
       <p>{t(id + '.contribution')}</p>
       <h2 id="architecture">{t('architecture')}</h2>
@@ -669,7 +672,7 @@ function CaseStudy({ id }: { id: Study }) {
               <p>{t('socra.check')}</p>
             </aside>
           )}
-          {id === 'delege' && <DelegeScreens />}
+          {id === 'delege' && <ProjectScreens id="delege" />}
           <details className="tour">
             <summary>{t('tour')}</summary>
             <video
