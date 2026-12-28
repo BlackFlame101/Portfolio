@@ -253,5 +253,9 @@
   "seeDemo": "Voir la démo",
   "backTop": "Retour en haut",
   "reading": "{{count}} min de lecture",
-  "cvShort": "CV"
+  "cvShort": "CV",
+  "medicines": {
+    "category": "Prix des médicaments au Maroc · Projet en équipe",
+    "summary": "J’ai participé à un projet d’équipe pour estimer le prix public des médicaments au Maroc à partir des données publiques de la CNOPS. Nous avons aussi comparé les prix des médicaments de référence et de leurs génériques."
+  }
 }

@@ -3,7 +3,11 @@ export const expertise = [
   { key: 'ml', icon: 'chart', refs: ['waste', 'socra'] },
   { key: 'vision', icon: 'cube', refs: ['orbit', 'waste', 'air'] },
   { key: 'data', icon: 'database', refs: ['food', 'applyr'] },
-  { key: 'deploy', icon: 'server', refs: ['delege', 'mobiconnect'] },
+  {
+    key: 'deploy',
+    icon: 'server',
+    refs: ['delege', 'mobiconnect', 'medicines'],
+  },
   { key: 'software', icon: 'code', refs: ['socra', 'delege', 'air'] },
 ] as const
 export const tools = {

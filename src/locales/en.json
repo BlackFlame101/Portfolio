@@ -253,5 +253,9 @@
   "seeDemo": "View demo",
   "backTop": "Back to top",
   "reading": "{{count}} min read",
-  "cvShort": "CV"
+  "cvShort": "CV",
+  "medicines": {
+    "category": "Medicine prices in Morocco · Team project",
+    "summary": "I worked with a team to estimate retail medicine prices in Morocco using public CNOPS data. We also compared the prices of brand-name medicines and their generic equivalents."
+  }
 }

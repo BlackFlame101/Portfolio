@@ -219,6 +219,9 @@ function Hero() {
     </section>
   )
 }
+function isStudy(id: Project): id is Study {
+  return studyIds.some((study) => study === id)
+}
 function Actions({ id, inside = false }: { id: Project; inside?: boolean }) {
   const { t } = useTranslation()
   const p = projects[id]
@@ -229,7 +232,7 @@ function Actions({ id, inside = false }: { id: Project; inside?: boolean }) {
           {t(id === 'socra' ? 'socra.try' : id === 'waste' ? 'demo' : 'live')} ↗
         </a>
       )}
-      {!inside && id !== 'air' && id !== 'applyr' && (
+      {!inside && isStudy(id) && (
         <a href={route(id)}>
           {t(id === 'waste' || id === 'food' ? 'study' : id + '.action')} →
         </a>
@@ -413,7 +416,12 @@ function More() {
           <details id={id} key={id}>
             <summary className="row">{title}</summary>
             <p>{t(id + '.summary')}</p>
-            {id === 'air' ? (
+            {id === 'medicines' ? (
+              <>
+                <Tags items={projects[id].stack} />
+                <Actions id={id} />
+              </>
+            ) : id === 'air' ? (
               <>
                 <Clip air />
                 <Actions id="air" />
