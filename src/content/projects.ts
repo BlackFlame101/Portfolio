@@ -50,18 +50,13 @@ export const projects = {
   },
 } as const
 export type Project = keyof typeof projects
-export const featured = ['socra', 'orbit', 'delege'] as const
-export const additional = [
-  'waste',
-  'food',
-  'medicines',
-  'applyr',
-  'air',
-] as const
+export const featured = ['socra', 'orbit', 'delege', 'applyr'] as const
+export const additional = ['waste', 'food', 'medicines', 'air'] as const
 export const routes = {
   socra: 'socra',
   orbit: 'orbit-3d',
   delege: 'delege',
+  applyr: 'applyr',
   waste: 'wastesorter',
   food: 'fastfood-bigdata',
 } as const

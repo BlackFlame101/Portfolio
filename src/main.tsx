@@ -381,11 +381,20 @@ function Feature() {
       {featured.map((id) => (
         <article className="feature" id={id} key={id}>
           <div className="story">
+            {id === 'applyr' && (
+              <small className="applyr-status">{t('applyr.status')}</small>
+            )}
             <h3>{projects[id].name}</h3>
             <p className="subtitle">{t(id + '.tag')}</p>
             <p>{t(id + '.story')}</p>
           </div>
-          {id === 'orbit' ? <OrbitPreview /> : <Demo id={id} />}
+          {id === 'orbit' ? (
+            <OrbitPreview />
+          ) : id === 'applyr' ? (
+            <ApplyrFilm />
+          ) : (
+            <Demo id={id} />
+          )}
           <div className="reflection">
             <p>{t(id + '.after')}</p>
             <Actions id={id} />
@@ -393,6 +402,43 @@ function Feature() {
         </article>
       ))}
     </section>
+  )
+}
+function ApplyrFilm() {
+  const { t } = useTranslation()
+  return (
+    <figure className="applyr-film">
+      <video
+        controls
+        playsInline
+        muted
+        preload="none"
+        poster={assetUrl('media/applyr/home.jpg')}
+        src={assetUrl('media/applyr/applyr.mp4')}
+        aria-label={t('applyr.video')}
+      />
+      <figcaption>
+        <span>01:00</span>
+        {t('applyr.video')}
+      </figcaption>
+    </figure>
+  )
+}
+function ApplyrResults() {
+  const { t } = useTranslation()
+  return (
+    <figure className="applyr-results">
+      <figcaption>{t('applyr.measure')}</figcaption>
+      {(['raw', 'rules', 'hybrid'] as const).map((key, i) => (
+        <div key={key}>
+          <span>{t('applyr.' + key)}</span>
+          <strong>{i === 0 ? 6 : 9}/9</strong>
+          <div aria-hidden="true">
+            <i style={{ width: i === 0 ? '66.67%' : '100%' }} />
+          </div>
+        </div>
+      ))}
+    </figure>
   )
 }
 function More() {
@@ -421,32 +467,10 @@ function More() {
                 <Tags items={projects[id].stack} />
                 <Actions id={id} />
               </>
-            ) : id === 'air' ? (
+            ) : (
               <>
                 <Clip air />
                 <Actions id="air" />
-              </>
-            ) : (
-              <>
-                <Tags items={projects.applyr.stack} />
-                <Actions id="applyr" />
-                <div className="applyr-media">
-                  <figure>
-                    <video
-                      controls
-                      playsInline
-                      muted
-                      preload="none"
-                      poster={assetUrl('media/applyr/home.jpg')}
-                      src={assetUrl('media/applyr/applyr.mp4')}
-                      aria-label={t('applyr.video')}
-                    />
-                    <figcaption>{t('applyr.video')}</figcaption>
-                  </figure>
-                  <ProjectScreens id="applyr" />
-                </div>
-                <Flow value={t('applyr.flow')} />
-                <p>{t('applyr.result')}</p>
               </>
             )}
           </details>
@@ -671,6 +695,13 @@ function CaseStudy({ id }: { id: Study }) {
       <p>{t(id + '.summary')}</p>
       <Tags items={projects[id].stack} />
       <Actions id={id} inside />
+      {id === 'applyr' && (
+        <>
+          <ApplyrFilm />
+          <h2>{t('applyr.gallery')}</h2>
+          <ProjectScreens id="applyr" />
+        </>
+      )}
       {id === 'waste' && <ProjectScreens id="waste" />}
       <h2>{t('contribution')}</h2>
       <p>{t(id + '.contribution')}</p>
@@ -681,6 +712,7 @@ function CaseStudy({ id }: { id: Study }) {
       <p>{t(id + '.decision')}</p>
       <h2 id="results">{t('result')}</h2>
       <p>{t(id + '.result')}</p>
+      {id === 'applyr' && <ApplyrResults />}
       {id === 'orbit' && <p>{t('orbit.archive')}</p>}
       {id === 'waste' && <p>{t('waste.adaptation')}</p>}
       {(id === 'waste' || id === 'food') && <Evidence id={id} />}
