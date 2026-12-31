@@ -428,6 +428,23 @@ function More() {
               </>
             ) : (
               <>
+                <Tags items={projects.applyr.stack} />
+                <Actions id="applyr" />
+                <div className="applyr-media">
+                  <figure>
+                    <video
+                      controls
+                      playsInline
+                      muted
+                      preload="none"
+                      poster={assetUrl('media/applyr/home.jpg')}
+                      src={assetUrl('media/applyr/applyr.mp4')}
+                      aria-label={t('applyr.video')}
+                    />
+                    <figcaption>{t('applyr.video')}</figcaption>
+                  </figure>
+                  <ProjectScreens id="applyr" />
+                </div>
                 <Flow value={t('applyr.flow')} />
                 <p>{t('applyr.result')}</p>
               </>
@@ -605,14 +622,20 @@ function Evidence({ id }: { id: 'food' | 'waste' }) {
     </table>
   )
 }
-function ProjectScreens({ id }: { id: 'delege' | 'waste' }) {
+function ProjectScreens({ id }: { id: 'delege' | 'waste' | 'applyr' }) {
   const { t } = useTranslation()
   const [index, setIndex] = useState(0)
   const files =
-    id === 'waste'
-      ? ['waste-home', 'waste-scanner', 'waste-result', 'waste-compare']
-      : ['agent', 'knowledge', 'shopify']
-  const src = assetUrl('media/' + files[index] + '.png')
+    id === 'applyr'
+      ? ['home', 'search', 'role', 'tracker']
+      : id === 'waste'
+        ? ['waste-home', 'waste-scanner', 'waste-result', 'waste-compare']
+        : ['agent', 'knowledge', 'shopify']
+  const src = assetUrl(
+    id === 'applyr'
+      ? 'media/applyr/' + files[index] + '.jpg'
+      : 'media/' + files[index] + '.png',
+  )
   return (
     <div className="dashboard">
       <div className="switch">

@@ -223,6 +223,9 @@
     "context": "Academic project · Big Data"
   },
   "applyr": {
+    "screens": "Overview;Search;Role;Tracker",
+    "alt": "Dashboard with recommended internships;Ranked internship search results;Role requirements and supporting sources;Applications grouped by stage",
+    "video": "One-minute walkthrough · From internship search to a simulated email with a tailored CV and cover letter.",
     "category": "Internship discovery",
     "summary": "While looking for internships, I kept running into the same listings on different sites. I built Applyr to collect them, spot duplicates and rank the rest against my profile.",
     "result": "The audit covered 58 records. Two creative production roles ranked as strong matches because they used AI tools. Review also found three possible misses and two correctly suppressed duplicates. Eligibility for the missed leads remained uncertain.",

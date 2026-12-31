@@ -37,7 +37,11 @@ export const projects = {
     stack: ['MLflow', 'DVC', 'FastAPI', 'Docker'],
     github: 'https://github.com/touilYasser/medicaments-mlops',
   },
-  applyr: { name: 'Applyr', stack: ['Python', 'JavaScript', 'OCR', 'LLMs'] },
+  applyr: {
+    name: 'Applyr',
+    stack: ['Next.js', 'TypeScript', 'FastAPI', 'SQLite'],
+    github: 'https://github.com/BlackFlame101/Applyr',
+  },
   air: {
     name: 'AirWriter',
     stack: ['MediaPipe', 'JavaScript', 'Canvas 2D'],

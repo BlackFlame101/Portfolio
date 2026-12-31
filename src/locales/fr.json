@@ -223,6 +223,9 @@
     "context": "Projet académique · Big Data"
   },
   "applyr": {
+    "screens": "Accueil;Recherche;Offre;Suivi",
+    "alt": "Tableau de bord des stages recommandés;Résultats de recherche classés;Critères du stage et sources consultées;Suivi des candidatures par étape",
+    "video": "Démo en une minute · De la recherche de stage à l’envoi simulé d’un e-mail avec CV et lettre de motivation adaptés.",
     "category": "Recherche de stage",
     "summary": "Pendant ma recherche de stage, je retrouvais les mêmes offres sur plusieurs sites. J’ai créé Applyr pour les regrouper, repérer les doublons et classer les autres selon mon profil.",
     "result": "L’audit a porté sur 58 fiches. Deux postes de création utilisant des outils d’IA ont été classés à tort parmi les meilleurs résultats. Trois pistes potentiellement pertinentes ont été écartées et deux doublons correctement filtrés. L’éligibilité des trois pistes reste à confirmer.",
